@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, ChevronRight, Menu, X, Facebook, Twitter, Instagram, Youtube, Linkedin, Phone, Mail } from 'lucide-react';
+import pctelogo from '@assets/Logo_1765624972552.png';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [mobileSubmenu, setMobileSubmenu] = useState({});
+  const location = useLocation();
 
   const toggleMobileSubmenu = (index) => {
     setMobileSubmenu(prev => ({
@@ -14,6 +16,11 @@ const Navbar = () => {
   };
 
   const menuItems = [
+    {
+      title: "Home",
+      path: "/",
+      isHome: true
+    },
     {
       title: "About",
       path: "/about",
@@ -95,56 +102,49 @@ const Navbar = () => {
         { title: "Pay Now", path: "/admission/pay" },
         { title: "Scholarship Scheme", path: "/admission/scholarship" },
       ]
+    },
+    {
+      title: "Enquire",
+      path: "/enquire"
+    },
+    {
+      title: "Placements",
+      path: "/placements"
+    },
+    {
+      title: "Contact Us",
+      path: "/contact",
+      submenu: [
+        { title: "Contact Details", path: "/contact/details" },
+        { title: "Location Map", path: "/contact/map" }
+      ]
     }
   ];
 
   return (
-    <header className="w-full font-sans shadow-md relative z-50">
-      {/* Top Bar */}
-      <div className="bg-primary text-white py-2 px-4 hidden md:block">
-        <div className="container mx-auto flex justify-between items-center text-xs font-medium">
-          <div className="flex space-x-6">
-            <span className="flex items-center gap-1"><Phone size={14} /> +91-161-2888500</span>
-            <span className="flex items-center gap-1"><Mail size={14} /> info@pcte.edu.in</span>
-          </div>
-          <div className="flex space-x-4">
-            <a href="#" className="hover:text-accent transition-colors"><Facebook size={16} /></a>
-            <a href="#" className="hover:text-accent transition-colors"><Twitter size={16} /></a>
-            <a href="#" className="hover:text-accent transition-colors"><Instagram size={16} /></a>
-            <a href="#" className="hover:text-accent transition-colors"><Youtube size={16} /></a>
-            <a href="#" className="hover:text-accent transition-colors"><Linkedin size={16} /></a>
-          </div>
-        </div>
-      </div>
-
+    <header className="w-full font-sans shadow-md relative z-50 bg-white">
       {/* Main Navbar */}
-      <div className="bg-white border-b border-gray-100">
+      <div className="border-b border-gray-100">
         <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center h-20">
+          <div className="flex justify-between items-center h-24">
             {/* Logo */}
-            <Link to="/" className="flex items-center">
-               {/* Placeholder Logo */}
-               <div className="flex items-center gap-2">
-                 <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl border-4 border-gray-100 shadow-sm">
-                   P
-                 </div>
-                 <div className="flex flex-col">
-                   <span className="text-2xl font-bold text-primary leading-none tracking-tight">PCTE</span>
-                   <span className="text-[10px] text-gray-500 font-semibold tracking-widest uppercase">Group of Institutes</span>
-                 </div>
-               </div>
+            <Link to="/" className="flex items-center shrink-0">
+               <img src={pctelogo} alt="PCTE Group of Institutes" className="h-16 w-auto object-contain" />
             </Link>
 
             {/* Desktop Menu */}
-            <nav className="hidden lg:flex items-center space-x-1">
+            <nav className="hidden xl:flex items-center gap-1">
               {menuItems.map((item, index) => (
                 <div key={index} className="group relative">
                   <Link 
                     to={item.path} 
-                    className="nav-link group-hover:text-primary flex items-center gap-1"
+                    className={`flex items-center px-3 py-2 text-[13px] font-bold uppercase tracking-wide transition-colors relative
+                      ${item.isHome ? 'text-primary' : 'text-gray-800 hover:text-primary'}
+                      ${item.isHome ? 'after:content-[""] after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[3px] after:bg-primary' : ''}
+                    `}
                   >
                     {item.title}
-                    {item.submenu && <ChevronDown size={12} strokeWidth={3} className="mt-0.5" />}
+                    {item.submenu && <ChevronDown size={14} strokeWidth={3} className="ml-0.5 mt-0.5" />}
                   </Link>
                   
                   {/* Level 1 Dropdown */}
@@ -186,16 +186,23 @@ const Navbar = () => {
               ))}
               
               <Link 
-                to="/contact" 
-                className="ml-4 px-6 py-2.5 bg-primary text-white text-sm font-bold uppercase tracking-wider rounded-sm hover:bg-red-800 transition-colors shadow-sm"
+                to="/photo-tour" 
+                className="ml-2 px-5 py-3 bg-black text-white text-[13px] font-bold uppercase tracking-wider hover:bg-gray-800 transition-colors"
               >
-                Contact Us
+                Photo Tour
+              </Link>
+
+              <Link 
+                to="/brochure" 
+                className="ml-2 px-5 py-3 bg-primary text-white text-[13px] font-bold uppercase tracking-wider hover:bg-red-800 transition-colors"
+              >
+                E-Brochure
               </Link>
             </nav>
 
             {/* Mobile Menu Button */}
             <button 
-              className="lg:hidden text-gray-700 hover:text-primary transition-colors"
+              className="xl:hidden text-gray-700 hover:text-primary transition-colors"
               onClick={() => setIsOpen(!isOpen)}
             >
               {isOpen ? <X size={28} /> : <Menu size={28} />}
@@ -206,7 +213,7 @@ const Navbar = () => {
 
       {/* Mobile Menu Overlay */}
       {isOpen && (
-        <div className="lg:hidden bg-white fixed inset-0 top-20 z-40 overflow-y-auto pb-20">
+        <div className="xl:hidden bg-white fixed inset-0 top-24 z-40 overflow-y-auto pb-20 border-t border-gray-100">
           <div className="container mx-auto px-4 py-4 space-y-1">
             {menuItems.map((item, index) => (
               <div key={index} className="border-b border-gray-100 last:border-0">
@@ -261,13 +268,20 @@ const Navbar = () => {
                 )}
               </div>
             ))}
-            <div className="pt-4">
+            <div className="pt-4 flex flex-col gap-2">
               <Link 
-                to="/contact" 
-                className="block w-full text-center py-3 bg-primary text-white font-bold uppercase tracking-wider rounded-sm"
+                to="/photo-tour" 
+                className="block w-full text-center py-3 bg-black text-white font-bold uppercase tracking-wider"
                 onClick={() => setIsOpen(false)}
               >
-                Contact Us
+                Photo Tour
+              </Link>
+              <Link 
+                to="/brochure" 
+                className="block w-full text-center py-3 bg-primary text-white font-bold uppercase tracking-wider"
+                onClick={() => setIsOpen(false)}
+              >
+                E-Brochure
               </Link>
             </div>
           </div>
