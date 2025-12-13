@@ -206,7 +206,7 @@ const Navbar = () => {
 
       {/* Mobile Menu Overlay */}
       {isOpen && (
-        <div className="lg:hidden bg-white fixed inset-0 top-[112px] z-40 overflow-y-auto pb-20">
+        <div className="lg:hidden bg-white fixed inset-0 top-20 z-40 overflow-y-auto pb-20">
           <div className="container mx-auto px-4 py-4 space-y-1">
             {menuItems.map((item, index) => (
               <div key={index} className="border-b border-gray-100 last:border-0">

@@ -19,7 +19,7 @@ const Home = () => {
   return (
     <MainLayout>
       {/* Hero Section - Carousel Simulation */}
-      <section className="relative h-[600px] bg-gray-900 overflow-hidden">
+      <section className="relative min-h-[500px] md:h-[600px] bg-gray-900 overflow-hidden">
         {/* Background Image Placeholder */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/30 z-10"></div>
         <img 
@@ -29,11 +29,11 @@ const Home = () => {
         />
         
         <div className="container mx-auto px-4 relative z-20 h-full flex flex-col justify-center text-white">
-          <div className="max-w-3xl animate-slide-down">
+          <div className="max-w-3xl animate-slide-down pt-20 md:pt-0">
             <span className="inline-block py-1 px-3 bg-primary text-white text-xs font-bold uppercase tracking-widest mb-4 rounded-sm">
               Welcome to PCTE
             </span>
-            <h1 className="text-5xl md:text-6xl font-bold leading-tight mb-6 font-heading">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 font-heading">
               Shaping Future Leaders <br/> Since 1999
             </h1>
             <p className="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl leading-relaxed">
@@ -161,19 +161,19 @@ const Home = () => {
         </div>
         
         <div className="relative w-full overflow-hidden">
-          <div className="flex animate-scroll w-[200%]">
+          <div className="flex animate-scroll w-[400%] md:w-[200%]">
             {/* First Set of Logos */}
-            <div className="flex w-1/2 justify-around items-center gap-12 px-12">
+            <div className="flex w-1/2 justify-around items-center gap-4 md:gap-12 px-4 md:px-12">
               {recruiters.map((logo, index) => (
-                <div key={`logo-1-${index}`} className="flex items-center justify-center w-32 h-20 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                <div key={`logo-1-${index}`} className="flex items-center justify-center w-24 md:w-32 h-16 md:h-20 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
                   <img src={logo} alt={`Recruiter ${index}`} className="max-w-full max-h-full object-contain" />
                 </div>
               ))}
             </div>
             {/* Duplicate Set for Seamless Loop */}
-            <div className="flex w-1/2 justify-around items-center gap-12 px-12">
+            <div className="flex w-1/2 justify-around items-center gap-4 md:gap-12 px-4 md:px-12">
               {recruiters.map((logo, index) => (
-                <div key={`logo-2-${index}`} className="flex items-center justify-center w-32 h-20 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                <div key={`logo-2-${index}`} className="flex items-center justify-center w-24 md:w-32 h-16 md:h-20 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
                   <img src={logo} alt={`Recruiter ${index}`} className="max-w-full max-h-full object-contain" />
                 </div>
               ))}
