@@ -3,6 +3,19 @@ import MainLayout from '../layouts/MainLayout';
 import { ArrowRight, GraduationCap, Users, Trophy, Building2 } from 'lucide-react';
 
 const Home = () => {
+  const recruiters = [
+    "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg",
+    "https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg",
+    "https://upload.wikimedia.org/wikipedia/commons/2/28/HDFC_Bank_Logo.svg",
+    "https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a0/Wipro_Primary_Logo_Color_RGB.svg",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b1/Tata_Consultancy_Services_Logo.svg",
+    "https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png",
+    "https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg",
+    "https://upload.wikimedia.org/wikipedia/commons/archive/5/51/20130920095459%21IBM_logo.svg"
+  ];
+
   return (
     <MainLayout>
       {/* Hero Section - Carousel Simulation */}
@@ -140,18 +153,31 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Recruiters Section */}
-      <section className="py-16 bg-white border-t border-gray-100">
-        <div className="container mx-auto px-4 text-center">
-          <h4 className="text-gray-500 font-bold uppercase tracking-widest text-sm mb-8">Our Top Recruiters</h4>
-          <div className="flex flex-wrap justify-center items-center gap-12 grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
-             {/* Using text placeholders for logos as per standard simple mockups */}
-             <span className="text-2xl font-bold text-gray-400">Google</span>
-             <span className="text-2xl font-bold text-gray-400">Microsoft</span>
-             <span className="text-2xl font-bold text-gray-400">Amazon</span>
-             <span className="text-2xl font-bold text-gray-400">HDFC Bank</span>
-             <span className="text-2xl font-bold text-gray-400">Infosys</span>
-             <span className="text-2xl font-bold text-gray-400">Wipro</span>
+      {/* Recruiters Section with Marquee Animation */}
+      <section className="py-16 bg-white border-t border-gray-100 overflow-hidden">
+        <div className="container mx-auto px-4 text-center mb-10">
+          <h4 className="text-gray-500 font-bold uppercase tracking-widest text-sm mb-2">Our Top Recruiters</h4>
+          <h3 className="text-3xl font-bold text-secondary">Placement Partners</h3>
+        </div>
+        
+        <div className="relative w-full overflow-hidden">
+          <div className="flex animate-scroll w-[200%]">
+            {/* First Set of Logos */}
+            <div className="flex w-1/2 justify-around items-center gap-12 px-12">
+              {recruiters.map((logo, index) => (
+                <div key={`logo-1-${index}`} className="flex items-center justify-center w-32 h-20 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                  <img src={logo} alt={`Recruiter ${index}`} className="max-w-full max-h-full object-contain" />
+                </div>
+              ))}
+            </div>
+            {/* Duplicate Set for Seamless Loop */}
+            <div className="flex w-1/2 justify-around items-center gap-12 px-12">
+              {recruiters.map((logo, index) => (
+                <div key={`logo-2-${index}`} className="flex items-center justify-center w-32 h-20 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                  <img src={logo} alt={`Recruiter ${index}`} className="max-w-full max-h-full object-contain" />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
