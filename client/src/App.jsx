@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
+import ScrollToTop from './components/ScrollToTop';
 
 // Main Pages
 import Home from './pages/Home';
@@ -19,6 +20,7 @@ import AboutUs from './pages/about/AboutUs';
 import NIRF from './pages/about/NIRF';
 import IKS from './pages/about/IKS';
 import ICMR from './pages/about/ICMR';
+import BHMCTICMR from './pages/about/BHMCT-ICMR';
 import WhyPCTE from './pages/about/WhyPCTE';
 import TrustMembers from './pages/about/TrustMembers';
 import AdvisoryBoard from './pages/about/AdvisoryBoard';
@@ -48,9 +50,26 @@ import Stars from './pages/life/Stars';
 import Debate from './pages/life/Debate';
 import TeachingAbroad from './pages/life/TeachingAbroad';
 
+// Research Pages
+import Research from './pages/Research';
+import EngineeringTechnology from './pages/research/EngineeringTechnology';
+import PunjabCollege from './pages/research/PunjabCollege';
+import GroupOfInstitutes from './pages/research/GroupOfInstitutes';
+
+// Infrastructure Pages
+import HMBlock from './pages/infrastructure/HMBlock';
+import ETBlock from './pages/infrastructure/ETBlock';
+import MTBlock from './pages/infrastructure/MTBlock';
+import PharmacyBlock from './pages/infrastructure/PharmacyBlock';
+import OutdoorSports from './pages/infrastructure/OutdoorSports';
+import Campus1 from './pages/infrastructure/Campus1';
+import Canteen from './pages/infrastructure/Canteen';
+import FacultyListing from './pages/FacultyListing';
+
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route element={<MainLayout />}>
           {/* Main Routes */}
@@ -65,11 +84,27 @@ function App() {
           <Route path="/photo-tour" element={<PhotoTour />} />
           <Route path="/brochure" element={<Brochure />} />
 
+          {/* Research Routes */}
+          <Route path="/research" element={<Research />} />
+          <Route path="/research/engineering-technology" element={<EngineeringTechnology />} />
+          <Route path="/research/punjab-college" element={<PunjabCollege />} />
+          <Route path="/research/group-of-institutes" element={<GroupOfInstitutes />} />
+
+          {/* Infrastructure Routes */}
+          <Route path="/infrastructure/hm-block" element={<HMBlock />} />
+          <Route path="/infrastructure/et-block" element={<ETBlock />} />
+          <Route path="/infrastructure/mt-block" element={<MTBlock />} />
+          <Route path="/infrastructure/pharmacy-block" element={<PharmacyBlock />} />
+          <Route path="/infrastructure/outdoor-sports" element={<OutdoorSports />} />
+          <Route path="/infrastructure/campus-1" element={<Campus1 />} />
+          <Route path="/infrastructure/canteen" element={<Canteen />} />
+
           {/* About Routes */}
           <Route path="/about/us" element={<AboutUs />} />
           <Route path="/about/nirf" element={<NIRF />} />
           <Route path="/about/iks" element={<IKS />} />
           <Route path="/about/icmr" element={<ICMR />} />
+          <Route path="/about/bhmct-icmr" element={<BHMCTICMR />} />
           <Route path="/about/why-pcte" element={<WhyPCTE />} />
           <Route path="/about/trust-members" element={<TrustMembers />} />
           <Route path="/about/advisory-board" element={<AdvisoryBoard />} />
@@ -99,6 +134,9 @@ function App() {
           {/* Contact Routes */}
           <Route path="/contact/details" element={<ContactDetails />} />
           <Route path="/contact/map" element={<Map />} />
+
+          {/* Faculty Routes */}
+          <Route path="/faculty-profile/:department" element={<FacultyListing />} />
 
           {/* 404 - Redirect to home */}
           <Route path="*" element={<Navigate to="/" replace />} />

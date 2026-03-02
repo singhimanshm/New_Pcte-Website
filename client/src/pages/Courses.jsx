@@ -49,20 +49,16 @@ const Courses = () => {
 
   return (
     <>
-      {/* HERO */}
-      <section className="relative bg-gradient-to-r from-black to-gray-600 py-15">
-        <div className="container mx-auto px-4 text-center">
+      {/* Dark Hero Section */}
+      <section className="bg-[#1a1c23] py-12 md:py-16 text-center">
+        <div className="container mx-auto px-4">
           <motion.h1
-            initial={{ opacity: 0, y: -30 }}
+            initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold text-white"
+            className="text-white text-3xl md:text-5xl font-bold uppercase tracking-wide"
           >
             Academic Programmes
           </motion.h1>
-          <p className="text-gray-300 mt-4 max-w-2xl mx-auto">
-            Explore career-focused undergraduate, postgraduate, and diploma programmes
-            designed for global success.
-          </p>
         </div>
       </section>
 
@@ -81,20 +77,20 @@ const Courses = () => {
               className="bg-white rounded-xl shadow-lg overflow-hidden"
             >
               <div className="grid md:grid-cols-2">
-                
+
                 {/* IMAGE */}
-               <div className="relative h-56 md:h-[360px] overflow-hidden">
-  <img
-    src={category.image}
-    alt={category.title}
-    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-  />
-  <div className="absolute inset-0 bg-black/40"></div>
-  <div className="absolute bottom-6 left-6 text-white">
-    <GraduationCap size={32} />
-    <h2 className="text-2xl font-bold mt-2">{category.title}</h2>
-  </div>
-</div>
+                <div className="relative h-56 md:h-[360px] overflow-hidden">
+                  <img
+                    src={category.image}
+                    alt={category.title}
+                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-black/40"></div>
+                  <div className="absolute bottom-6 left-6 text-white">
+                    <GraduationCap size={32} />
+                    <h2 className="text-2xl font-bold mt-2">{category.title}</h2>
+                  </div>
+                </div>
 
 
                 {/* CONTENT */}

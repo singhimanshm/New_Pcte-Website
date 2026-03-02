@@ -1,5 +1,5 @@
 import React from 'react';
-import pctelogo from '@assets/Logo_1765624972552.png';
+import pctelogo from '@assets/Pcte_logo.jpg';
 
 import { Link } from 'react-router-dom';
 import { Facebook, Instagram, MapPin, Phone, Mail } from 'lucide-react';
@@ -12,7 +12,7 @@ const Footer = () => {
                {/* Col 1: Contact Info */}
                <div className="space-y-6 lg:col-span-1">
                   {/* Logo Area */}
-                  <div className="mb-6">
+                  <div className=" color-white">
                      <img
                         src={pctelogo}
                         alt="PCTE Group of Institutes"
@@ -107,6 +107,7 @@ const Footer = () => {
                      <li><Link to="/about/directions" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">About Ludhiana</Link></li>
                      <li><Link to="/admission/pay" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">Pay Fee Online</Link></li>
                      <li><Link to="/about/collaborations" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">International Collaborations</Link></li>
+                     <li><Link to="/research" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">Research @ PCTE</Link></li>
                   </ul>
                </div>
             </div>

@@ -47,37 +47,85 @@ const WhyPCTE = () => {
         </h1>
       </section>
 
-      {/* ================= INTRO ================= */}
-      <section className="py-20">
-        <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
-          <motion.img
-            src="https://pcte.edu.in/wp-content/uploads/2023/03/why-pcte.jpg"
-            alt="Why PCTE"
-            className="rounded-xl shadow-lg"
+      {/* ================= SECTION 1: TRANSFORMING CAREERS ================= */}
+      <section className="py-20 bg-[#f8fbff]">
+        <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-5 gap-12 items-center">
+          <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-          />
+            className="space-y-6 md:col-span-3"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-[#8B0000] leading-tight">
+              Successfully Transforming Careers For Over 25+ Years
+            </h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed text-[15px]">
+              <p>
+                Discover why PCTE Group of Institutes stands as a beacon of inclusive, diverse, and vibrant education in India. At PCTE, every student is welcomed into our tight-knit family and offered equal opportunities, irrespective of their background. Our dedication extends to fostering an inclusive environment that caters to students from all walks of life.
+              </p>
+              <p>
+                The PCTE campus comprises two academic campuses and three conveniently located student accommodations. Our first campus serves as a hub for senior students specializing in Management and Commerce, while our second campus hosts classes primarily for freshmen and sophomores. Both campuses are replete with state-of-the-art infrastructure, bustling canteens, and cozy cafes—guaranteeing you never miss out on the fun side of college life.
+              </p>
+              <p>
+                PCTE's breathtaking greenery is a staple feature of our college. The lush plants and well-maintained grounds create a tranquil, picturesque setting, enhancing your overall campus experience.
+              </p>
+            </div>
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
+            className="md:col-span-2 flex justify-center"
           >
-            <h2 className="text-3xl font-bold text-secondary mb-4">
-              A Place Where Education Meets Excellence
+            <img
+              src="/whypcte/image1.jpg"
+              alt="Students collaborating"
+              className="w-full max-w-md h-auto shadow-xl rounded-sm block"
+            />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ================= SECTION 2: GLOBAL LEADERS ================= */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-5 gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="md:col-span-2 order-2 md:order-1 flex justify-center"
+          >
+            <img
+              src="/whypcte/image2.jpg"
+              alt="Students studying"
+              className="w-full max-w-md h-auto shadow-xl rounded-sm block"
+            />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="space-y-6 md:col-span-3 order-1 md:order-2"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-[#8B0000] leading-tight">
+              Successfully Nurturing Students Into Global Leaders
             </h2>
-            <p className="text-gray-600 leading-relaxed">
-              PCTE Group of Institutes stands as a symbol of academic excellence,
-              innovation, and global exposure. With a legacy of more than two
-              decades, PCTE has consistently focused on delivering quality
-              education aligned with industry needs.
-            </p>
-            <p className="text-gray-600 leading-relaxed mt-4">
-              Our holistic approach ensures students develop academically,
-              professionally, and personally in a globally competitive
-              environment.
-            </p>
+            <div className="space-y-4 text-gray-700 leading-relaxed text-[15px]">
+              <p>
+                At PCTE, we are committed to molding students into global leaders. We offer a range of co-curricular activities tailored to every student's interests, whether they're fitness enthusiasts with our dedicated gym or aspiring media moguls with our mass media studio. Our on-campus Entrepreneurship cell, complete with business incubators, is geared towards nurturing budding entrepreneurs and their innovative ideas.
+              </p>
+              <p>
+                Our annual cultural fest, "KOSHISH", is a marquee event that stirs excitement among students and staff alike. This interclass competition culminates in the awarding of a prestigious overall trophy to the team accumulating the most points.
+              </p>
+              <p>
+                PCTE also provides an array of scholarships and fee concessions based on academic merit and other parameters. For more details, connect with our academic consultants today.
+              </p>
+              <p>
+                Come, immerse yourself in the best B-school in North India and turn the page to a new chapter in your academic journey!
+              </p>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -183,30 +231,7 @@ const WhyPCTE = () => {
       </section>
 
       {/* ================= CAMPUS LIFE ================= */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold text-secondary mb-12">
-            Life at PCTE
-          </h2>
 
-          <div className="grid md:grid-cols-4 gap-6">
-            {[
-              "https://pcte.edu.in/wp-content/uploads/2023/03/campus-life-1.jpg",
-              "https://pcte.edu.in/wp-content/uploads/2023/03/campus-life-2.jpg",
-              "https://pcte.edu.in/wp-content/uploads/2023/03/campus-life-3.jpg",
-              "https://pcte.edu.in/wp-content/uploads/2023/03/campus-life-4.jpg",
-            ].map((img, i) => (
-              <motion.img
-                key={i}
-                src={img}
-                alt="PCTE Campus Life"
-                className="rounded-lg shadow-md hover:scale-105 transition-transform duration-500"
-                whileHover={{ scale: 1.05 }}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
 
     </div>
   );

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Navigate } from 'react-router-dom';
+import { useParams, Navigate, Link } from 'react-router-dom';
 import { ChevronDown, Plus, X } from 'lucide-react';
 import { COURSES_DATA } from '../constants/coursesData';
+import { ExtraCourseContent } from '../components/ExtraCourseContent';
 
 const CourseDetail = () => {
     const { category, id } = useParams();
@@ -44,12 +45,12 @@ const CourseDetail = () => {
                                 {course.heroSubtitle || course.description}
                             </p>
                             <div className="flex flex-wrap gap-4 pt-4">
-                                <button className="px-8 py-3 border-2 border-white font-semibold rounded hover:bg-white hover:text-black transition-all uppercase tracking-wider text-sm">
+                                <Link to="/brochure" className="px-8 py-3 border-2 border-white font-semibold rounded hover:bg-white hover:text-black transition-all uppercase tracking-wider text-sm inline-block">
                                     Download E-Brochure
-                                </button>
-                                <button className="px-8 py-3 bg-[#a80d0d] text-white font-semibold rounded hover:bg-red-800 transition-all uppercase tracking-wider text-sm">
+                                </Link>
+                                <Link to="/admission/apply" className="px-8 py-3 bg-[#a80d0d] text-white font-semibold rounded hover:bg-red-800 transition-all uppercase tracking-wider text-sm inline-block">
                                     Apply Now
-                                </button>
+                                </Link>
                             </div>
                         </div>
 
@@ -102,9 +103,9 @@ const CourseDetail = () => {
                                 </div>
                             )}
 
-                            <button className="bg-[#a80d0d] text-white px-10 py-4 rounded font-bold uppercase tracking-widest text-sm hover:bg-red-800 transition-all shadow-xl">
+                            <Link to="/brochure" className="bg-[#a80d0d] text-white px-10 py-4 rounded font-bold uppercase tracking-widest text-sm hover:bg-red-800 transition-all shadow-xl inline-block">
                                 Download Our E-Brochure
-                            </button>
+                            </Link>
                         </div>
 
                         {/* Right Form Sidebar */}
@@ -163,6 +164,17 @@ const CourseDetail = () => {
                     </div>
                 </div>
             </section>
+
+            {/* EXTRA COURSE CONTENT (Dynamic) */}
+            {course.extraTabs && course.extraTabsContent && (
+                <ExtraCourseContent
+                    tabs={course.extraTabs}
+                    content={course.extraTabsContent}
+                    department={course.facultyDepartment || category}
+                    whyPCTEImages={course.whyPCTEImages}
+                    recruiters={course.recruiters}
+                />
+            )}
         </div>
     );
 };

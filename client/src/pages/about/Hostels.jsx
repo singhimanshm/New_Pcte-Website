@@ -1,40 +1,77 @@
 import React from 'react';
-import { Home, Shield, Users } from 'lucide-react';
 
 const Hostels = () => {
   return (
     <>
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-gray-100">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-16">
+          <div className="max-w-6xl mx-auto">
+            {/* Header */}
+            <div className="text-center mb-8">
               <h1 className="text-4xl font-bold text-secondary mb-4">Hostels & Guest House</h1>
               <div className="w-24 h-1 bg-primary mx-auto"></div>
             </div>
 
-            <div className="bg-gray-50 rounded-lg p-8 mb-8">
-              <div className="flex items-center gap-4 mb-6">
-                <Home className="w-8 h-8 text-primary" />
-                <h2 className="text-2xl font-bold text-secondary">Comfortable Accommodation</h2>
-              </div>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                PCTE provides well-furnished hostel facilities for both male and female students. Our hostels offer a safe, comfortable, and conducive environment for learning and personal growth.
-              </p>
-              <p className="text-gray-600 leading-relaxed">
-                We also have guest house facilities for visiting faculty, parents, and guests. All accommodations are equipped with modern amenities and round-the-clock security.
-              </p>
+            {/* Breadcrumb */}
+            <div className="text-sm text-gray-600 mb-8">
+              Home &gt; <span className="text-gray-800">Hostels & Guest House</span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-white border-2 border-primary rounded-lg p-6">
-                <Shield className="w-8 h-8 text-primary mb-4" />
-                <h3 className="text-xl font-bold text-secondary mb-2">Safe & Secure</h3>
-                <p className="text-gray-600">24/7 security and surveillance for student safety</p>
-              </div>
-              <div className="bg-white border-2 border-primary rounded-lg p-6">
-                <Users className="w-8 h-8 text-primary mb-4" />
-                <h3 className="text-xl font-bold text-secondary mb-2">Modern Amenities</h3>
-                <p className="text-gray-600">Well-equipped rooms with all necessary facilities</p>
+            {/* Main Content */}
+            <div className="bg-gray-50 rounded-lg p-8">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* Left Content */}
+                <div>
+                  <h2 className="text-2xl font-bold text-secondary mb-6">Boarding & Lodging</h2>
+
+                  <p className="text-gray-700 leading-relaxed mb-6">
+                    The institute provides hostel facilities to both boys and girls. The hostels are well furnished with all modern amenities. The rooms are fully air-conditioned and provide a comfortable stay for the students.
+                  </p>
+
+                  <p className="text-gray-700 leading-relaxed mb-6">
+                    The hostels have a common TV lounge, recreation room, and high-speed internet facility. The mess facility is also available in the hostels providing nutritious and hygienic food to the students.
+                  </p>
+
+                  {/* Features List */}
+                  <div className="space-y-3">
+                    <div className="flex items-start gap-3">
+                      <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                      <p className="text-gray-700">Fully Air-Conditioned & Well Furnished Room</p>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                      <p className="text-gray-700">TV-Lounge & High Speed Internet</p>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                      <p className="text-gray-700">24/7 Security Guard</p>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                      <p className="text-gray-700">Mess Facility with Nutritious Food</p>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                      <p className="text-gray-700">Recreation Room</p>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                      <p className="text-gray-700">Modern Amenities</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Image */}
+                <div className="flex justify-center items-center">
+                  <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img
+                      src="/Transportation/Hostel.jpg"
+                      alt="Hostels & Guest House"
+                      className="w-full h-auto object-cover"
+                      style={{ maxHeight: '500px' }}
+                    />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -45,4 +82,3 @@ const Hostels = () => {
 };
 
 export default Hostels;
-

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Upload } from 'lucide-react';
+import pctelogo from '@assets/Pcte_logo.jpg';
+
 
 
 const ApplyNow = () => {
@@ -266,14 +268,11 @@ const ApplyNow = () => {
     <div className="min-h-screen bg-gray-50 py-8 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="bg-white p-6 rounded-lg shadow-sm mb-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <div className="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center text-white font-bold mr-4">
-                PCTE
-              </div>
-              <h1 className="text-2xl font-bold text-gray-800">Admission Form</h1>
-            </div>
+        <div className="bg-white p-8 rounded-lg shadow-sm mb-6">
+          <div className="flex flex-col items-center text-center">
+            <img src={pctelogo} alt="PCTE Group of Institutes" className="h-18 mb-4" />
+            <h1 className="text-3xl font-bold text-gray-800">Admission Form</h1>
+            <div className="w-20 h-1 bg-red-600 mt-2 rounded-full"></div>
           </div>
         </div>
 

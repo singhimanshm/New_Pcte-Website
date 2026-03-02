@@ -1,206 +1,171 @@
 import React from "react";
 import { motion } from "framer-motion";
-import {
-  Lightbulb,
-  Users,
-  Star,
-  Zap,
-  Target,
-  Award,
-  Globe,
-} from "lucide-react";
 
-const eCellActivities = [
-  {
-    icon: Lightbulb,
-    title: "Innovation Workshops",
-    desc: "Hands-on sessions to build creative solutions and tech prototypes.",
-    color: "text-purple-500",
-  },
-  {
-    icon: Users,
-    title: "Startup Mentorship",
-    desc: "Mentorship from industry experts and successful alumni.",
-    color: "text-blue-500",
-  },
-  {
-    icon: Star,
-    title: "Competitions & Challenges",
-    desc: "Idea pitching and startup competitions with real rewards.",
-    color: "text-yellow-500",
-  },
-  {
-    icon: Zap,
-    title: "Incubation Support",
-    desc: "Guidance to transform ideas into scalable ventures.",
-    color: "text-red-500",
-  },
-];
+const ECell = () => {
+  const incubationPrograms = [
+    "Orientation and Motivation",
+    "Opportunity Assessment",
+    "Kickstarting the Entrepreneurial Campus",
+    "Business Planning Workshops",
+    "From Prototype to Commercialization",
+    "Market Analytics",
+    "Managing Entrepreneurship Finance",
+    "Local Social Entrepreneurship"
+  ];
 
-const ECell = () => (
-  <div className="bg-white">
+  const activities = [
+    "Three-day Idea Generation Boot Camps",
+    "Inspirational sessions with startup leaders, termed \"Share My Story\"",
+    "Startup Registration Workshops",
+    "Workshops on Startup Taxation and GST",
+    "Business Plan Presentations and Competitions",
+    "Collaborative Workshops with government agencies such as NSIC and the Ministry of MSME.",
+    "Patent Filing and IPR Workshops"
+  ];
 
-    {/* ================= HERO ================= */}
-    <section className="bg-neutral-900 py-24 text-center">
-      <h1 className="text-5xl font-bold text-white">E-Cell at PCTE</h1>
-      <p className="text-gray-300 text-lg mt-2">
-        Empowering Innovation, Entrepreneurship & Startup Culture
-      </p>
-    </section>
+  const achievements = [
+    {
+      name: "CREDMATE",
+      desc: "Secured funding worth 1 crore from Horses Stable, India's Leading Business Reality Show aired on MX Player and Good News Today."
+    },
+    {
+      name: "MAD CHEF",
+      desc: "Granted 17 Lakhs by the Ministry of Agriculture and Farmer's Welfare."
+    },
+    {
+      name: "NAPPADS SOLUTIONS LTD.",
+      desc: "Recognized as one of the top 5 ideas in Udyami Utsav (NITI Aayog), a finalist for a seed funding round at Advitiya IIT Ropar, and awarded a grant of Rs. 5 Lakhs from the Punjab Agri Business Standard incubator funded by the Ministry of Agriculture and Farmer Welfare."
+    },
+    {
+      name: "MEAL BELL LTD.",
+      desc: "Awarded a grant of Rs. 4.5 Lakhs plus incentives under the Launch Pad Program of IIT Ropar."
+    },
+    {
+      name: "IM PUNJAB INNOVATION MISSION",
+      desc: "Winners from the Fashion Designing Department and BCom Department received the 1st prize along with a cash prize worth Rs. 50,000."
+    },
+    {
+      name: "ANNANT SOLUTIONS",
+      desc: "Annant Solution is Indulged in the Manufacturing of Biodegradable Sanitary Napkins which not only save the environment but it is also a pocket friendly option for the women's Personal hygiene."
+    },
+    {
+      name: "CESIM ELITE 2023",
+      desc: "Garvit & Yuvakshi of B.Tech CSE First Year shine at CESIM ELITE 2023! They secured 3rd place at a National Level Business Simulation Competition organized by IIM Kashipur. A Prize Money of INR 12500/ is awarded to them. Total 1800 teams from Various IIMs/IIT's & other educational Institutions across India participated."
+    },
+    {
+      name: "IECON 2024",
+      desc: "E-Cell and Student Yashik Jain receiving grant for their startup At IECON 2024, a prestigious event akin to LPU's version of Shark Tank, E-Cell and Student Yashik Jain secured a grant of 75 lakhs for their innovative business startup aimed at sustainable sanitary pads. The event featured seven seasoned investors who evaluated and supported promising entrepreneurial ventures."
+    }
+  ];
 
-    {/* ================= ABOUT ================= */}
-    <section className="py-20 px-6 lg:px-16">
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-      >
-        <h2 className="text-3xl font-bold text-secondary mb-4 text-center">
-          What is E-Cell?
-        </h2>
-        <p className="text-gray-700 leading-relaxed text-center max-w-3xl mx-auto">
-          The Entrepreneurship Cell (E-Cell) at PCTE is a dynamic platform that
-          promotes innovation, startup mindset, and entrepreneurial skills
-          among students. The E-Cell conducts workshops, mentorship programs,
-          startup ideas pitching, innovation challenges, and industry
-          collaborations to nurture future business leaders.
-        </p>
-      </motion.div>
-    </section>
+  return (
+    <div className="bg-white min-h-screen">
+      {/* ================= HERO ================= */}
+      <section className="bg-neutral-900 py-16 text-center">
+        <h1 className="text-4xl md:text-5xl font-bold text-white uppercase tracking-wider">
+          E-Cell at PCTE
+        </h1>
+      </section>
 
-    {/* ================= ACTIVITIES GRID ================= */}
-    <section className="py-20 bg-gray-50">
-      <div className="max-w-6xl mx-auto px-6 lg:px-16">
-        <h2 className="text-3xl font-bold text-secondary text-center mb-12">
-          What We Do
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
-          {eCellActivities.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
-                viewport={{ once: true }}
-                className="bg-white rounded-xl shadow-lg p-8 text-center hover:shadow-2xl transition-shadow duration-300"
-              >
-                <Icon className={`w-12 h-12 mx-auto mb-4 ${item.color}`} />
-                <h3 className="text-xl font-semibold text-secondary mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  {item.desc}
-                </p>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-
-    {/* ================= FEATURED IMAGE + CTA ================= */}
-    <section className="py-20">
-      <div className="max-w-6xl mx-auto px-6 lg:px-16 grid md:grid-cols-2 gap-12 items-center">
-        <motion.img
-          src="https://pcte.edu.in/wp-content/uploads/2023/03/e-cell-banner.jpg"
-          alt="E-Cell Banner"
-          className="rounded-xl shadow-lg w-full object-cover"
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-        />
-
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-3xl font-bold text-secondary mb-4">
-            Be a Part of the Startup Revolution
-          </h2>
-          <p className="text-gray-700 leading-relaxed mb-6">
-            Join the E-Cell community to build your entrepreneurial mindset,
-            participate in events, get mentorship, and launch your own startup
-            journey. Whether you have an idea or just curiosity, the E-Cell is
-            your growth partner.
-          </p>
-          <a
-            href="mailto:ecell@pcte.edu.in"
-            className="bg-primary text-white px-6 py-3 rounded-lg font-semibold shadow-md hover:bg-primary-dark transition"
+      {/* ================= NURTURING SECTION ================= */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-start">
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="space-y-6"
           >
-            Contact E-Cell
-          </a>
-        </motion.div>
-      </div>
-    </section>
+            <h2 className="text-3xl font-bold text-gray-800 leading-tight">
+              Nurturing students into leaders since 1999
+            </h2>
+            <div className="space-y-4 text-gray-600 leading-relaxed text-[15px]">
+              <p>
+                The PCTE Entrepreneurship cell is a vibrant hub dedicated to nurturing nascent entrepreneurs. We furnish our ambitious students with the necessary opportunities to turn their innovative ideas into reality. PCTE's fully functional incubation cell, recognized by Startup Cell, Punjab & the Institute of Innovation under the Ministry of Education of India, delivers comprehensive training and knowledge at every crucial phase of the entrepreneurial journey—from idea conception to securing project funding.
+              </p>
+              <div className="pt-4">
+                <h3 className="font-bold text-gray-800 mb-4">Key programs at the PCTE Incubation Center include:</h3>
+                <ol className="space-y-2 list-decimal list-inside ml-2">
+                  {incubationPrograms.map((program, idx) => (
+                    <li key={idx} className="text-gray-600">{program}</li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </motion.div>
 
-    {/* ================= IMPACT HIGHLIGHTS ================= */}
-    <section className="py-20 bg-gray-50">
-      <div className="max-w-6xl mx-auto px-6 lg:px-16 text-center space-y-6">
-        <motion.h2
-          className="text-3xl font-bold text-secondary"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-        >
-          Impact & Achievements
-        </motion.h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 pt-8">
-          {[
-            { label: "Workshops Organized", count: "50+" },
-            { label: "Startup Mentorships", count: "200+" },
-            { label: "Innovators Supported", count: "500+" },
-            { label: "Industry Tie-ups", count: "30+" },
-          ].map((item, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              viewport={{ once: true }}
-              className="bg-white shadow-lg rounded-xl p-8"
-            >
-              <h3 className="text-3xl font-semibold text-secondary mb-1">
-                {item.count}
-              </h3>
-              <p className="text-gray-600">{item.label}</p>
-            </motion.div>
-          ))}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="relative"
+          >
+            <div className="relative shadow-2xl overflow-hidden">
+              <img
+                src="/whypcte/naresh"
+                alt="Incubation Center Workshop"
+                className="w-full h-auto"
+              />
+              <div className="bg-[#8B0000] py-4 text-center">
+                <h3 className="text-white font-bold text-xl uppercase tracking-wide px-4">
+                  Successfully evolving entrepreneurs for over 25+ years
+                </h3>
+              </div>
+            </div>
+          </motion.div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    {/* ================= IMAGE GALLERY ================= */}
-    <section className="py-20">
-      <div className="max-w-6xl mx-auto px-6 lg:px-16">
-        <h2 className="text-3xl font-bold text-secondary text-center mb-10">
-          Moments from E-Cell Events
-        </h2>
-
-        <div className="grid md:grid-cols-4 gap-6">
-          {[
-            "https://pcte.edu.in/wp-content/uploads/2023/03/e-cell-1.jpg",
-            "https://pcte.edu.in/wp-content/uploads/2023/03/e-cell-2.jpg",
-            "https://pcte.edu.in/wp-content/uploads/2023/03/e-cell-3.jpg",
-            "https://pcte.edu.in/wp-content/uploads/2023/03/e-cell-4.jpg",
-          ].map((img, i) => (
-            <motion.img
-              key={i}
-              src={img}
-              alt="E-Cell Event"
-              className="rounded-lg shadow-md hover:scale-105 transition-transform duration-500"
-            />
-          ))}
+      {/* ================= ACTIVITIES SECTION ================= */}
+      <section className="py-16 bg-white border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="space-y-6">
+            <h2 className="text-xl font-bold text-gray-800">
+              Our Entrepreneurship cell hosts a diverse range of activities, including:
+            </h2>
+            <ul className="space-y-3">
+              {activities.map((activity, idx) => (
+                <li key={idx} className="text-gray-600 text-[15px] flex items-start">
+                  <span className="mr-3 font-medium text-gray-800">{idx + 1}.</span>
+                  <span>{activity}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-gray-700 font-medium pt-4">
+              To date, 4 PCTE-hatched startups have been selected for the angel funding.
+            </p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-  </div>
-);
+      {/* ================= ACHIEVEMENTS SECTION ================= */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4">
+          <h2 className="text-2xl font-bold text-gray-800 mb-8 border-b-2 border-[#8B0000] pb-2 inline-block">
+            Our startups have achieved commendable success:
+          </h2>
+          <div className="space-y-8">
+            {achievements.map((item, idx) => (
+              <div key={idx} className="flex items-start">
+                <span className="mr-4 font-bold text-gray-800 text-lg">{idx + 1}.</span>
+                <div>
+                  <h3 className="font-bold text-gray-900 inline-block mr-2 uppercase tracking-wide">
+                    {item.name}:
+                  </h3>
+                  <span className="text-gray-700 leading-relaxed text-[15px]">
+                    {item.desc}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="text-gray-600 mt-12 italic text-sm">
+            competition held at IIT Ropar. PCTE also currently hosts six startup incubatees.
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+};
 
 export default ECell;

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, ChevronRight, Menu, X } from 'lucide-react';
-import pctelogo from '@assets/Logo_1765624972552.png';
+import pctelogo from '@assets/Pcte_logo.jpg';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -24,7 +24,13 @@ const Navbar = () => {
         { title: "About Us", path: "/about/us" },
         { title: "NIRF", path: "/about/nirf" },
         { title: "IKS", path: "/about/iks" },
-        { title: "ICMR", path: "/about/icmr" },
+        {
+          title: "ICMR",
+          path: "/about/icmr",
+          submenu: [
+            { title: "BHMCT-ICMR", path: "/about/bhmct-icmr" },
+          ]
+        },
         { title: "Why PCTE?", path: "/about/why-pcte" },
         { title: "Trust Members", path: "/about/trust-members" },
         { title: "Advisory Board", path: "/about/advisory-board" },
@@ -37,6 +43,15 @@ const Navbar = () => {
         { title: "Hostels & Guest House", path: "/about/hostels" },
         { title: "International Collaborations", path: "/about/collaborations" },
         { title: "Directions", path: "/about/directions" },
+      ],
+    },
+    {
+      title: "Research",
+      path: "/research",
+      submenu: [
+        { title: "PCTE Institute of Engineering & Technology", path: "/research/engineering-technology" },
+        { title: "Punjab College of Technology Education", path: "/research/punjab-college" },
+        { title: "PCTE Group of Institutes", path: "/research/group-of-institutes" },
       ],
     },
     {
@@ -54,36 +69,36 @@ const Navbar = () => {
         },
         {
           title: "UG Courses",
-  submenu: [
-    { title: "BCA", path: "/courses/ug/bca" },
-    { title: "BBA", path: "/courses/ug/bba" },
-    { title: "B.Com (Hons)", path: "/courses/ug/bcom" },
-    { title: "B.Pharmacy", path: "/courses/ug/bpharm" },
-    { title: "B.Sc. Fashion Designing", path: "/courses/ug/fashion" },
-    { title: "BHMCT", path: "/courses/ug/bhmct" },
-    { title: "BAJMC", path: "/courses/ug/bajmc" },
-    { title: "BTTM", path: "/courses/ug/bttm" },
-    { title: "B.Sc. MLS", path: "/courses/ug/mls" }
+          submenu: [
+            { title: "BCA", path: "/courses/ug/bca" },
+            { title: "BBA", path: "/courses/ug/bba" },
+            { title: "B.Com (Hons)", path: "/courses/ug/bcom" },
+            { title: "B.Pharmacy", path: "/courses/ug/bpharm" },
+            { title: "B.Sc. Fashion Designing", path: "/courses/ug/fashion" },
+            { title: "BHMCT", path: "/courses/ug/bhmct" },
+            { title: "BAJMC", path: "/courses/ug/bajmc" },
+            { title: "BTTM", path: "/courses/ug/bttm" },
+            { title: "B.Sc. MLS", path: "/courses/ug/mls" }
           ],
         },
         {
-      title: "PG Courses",
-      submenu: [
-        { title: "MBA", path: "/courses/pg/mba" },
-        { title: "MBA (IB)", path: "/courses/pg/mba-ib" },
-      ],
+          title: "PG Courses",
+          submenu: [
+            { title: "MBA", path: "/courses/pg/mba" },
+            { title: "MBA (IB)", path: "/courses/pg/mba-ib" },
+          ],
         },
         {
           title: "Diploma Courses",
-      submenu: [
-        { title: "Diploma in Pharmacy", path: "/courses/diploma/pharmacy" },
-      ],
+          submenu: [
+            { title: "Diploma in Pharmacy", path: "/courses/diploma/pharmacy" },
+          ],
         }
-    
+
       ],
     },
     {
-      title: "Life at PCTE",
+      title: "Life @ PCTE",
       path: "/life-at-pcte",
       submenu: [
         { title: "Glorious Stars at PCTE", path: "/life/stars" },
@@ -119,7 +134,7 @@ const Navbar = () => {
 
           {/* LOGO */}
           <Link to="/">
-            <img src={pctelogo} alt="PCTE" className="h-12" />
+            <img src={pctelogo} alt="PCTE" className="h-16" />
           </Link>
 
           {/* DESKTOP NAV */}
@@ -128,7 +143,7 @@ const Navbar = () => {
               <div key={index} className="relative group">
                 <Link
                   to={item.path}
-                  className={`px-4 py-2 text-xs font-semibold uppercase flex items-center
+                  className={`px-3 py-2 text-xs font-semibold uppercase flex items-center whitespace-nowrap
                     ${location.pathname === item.path ? 'text-primary' : 'text-gray-800 hover:text-primary'}
                   `}
                 >
@@ -137,13 +152,13 @@ const Navbar = () => {
                 </Link>
 
                 {item.submenu && (
-                  <div className="absolute top-full left-0 min-w-[260px] invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all">
-                    <div className="bg-white border-t-4 border-primary shadow-md rounded-b">
+                  <div className={`absolute top-full left-0 ${item.title === 'About' ? 'min-w-[520px]' : 'min-w-[260px]'} invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all`}>
+                    <div className={`bg-white border-t-4 border-primary shadow-md rounded-b ${item.title === 'About' ? 'grid grid-cols-2 p-2' : ''}`}>
                       {item.submenu.map((subItem, i) => (
                         <div key={i} className="relative group/sub">
                           <Link
                             to={subItem.path || '#'}
-                            className="flex justify-between px-5 py-3 text-sm text-gray-600 hover:bg-gray-50"
+                            className="flex justify-between px-4 py-2 text-[13px] text-gray-600 hover:bg-gray-50 hover:text-primary transition-colors rounded"
                           >
                             {subItem.title}
                             {subItem.submenu && <ChevronRight size={14} />}
@@ -156,7 +171,7 @@ const Navbar = () => {
                                   <Link
                                     key={d}
                                     to={deep.path}
-                                    className="block px-5 py-3 text-sm text-gray-600 hover:bg-gray-50"
+                                    className="block px-5 py-2.5 text-[13px] text-gray-600 hover:bg-gray-50 hover:text-primary transition-colors"
                                   >
                                     {deep.title}
                                   </Link>
@@ -172,10 +187,10 @@ const Navbar = () => {
               </div>
             ))}
 
-            <Link to="/photo-tour" className="ml-3 px-4 py-2 bg-black text-white text-xs font-semibold">
+            <Link to="/photo-tour" className="ml-2 px-3 py-2 bg-black text-white text-[10px] font-semibold whitespace-nowrap">
               Photo Tour
             </Link>
-            <Link to="/brochure" className="ml-2 px-4 py-2 bg-primary text-white text-xs font-semibold">
+            <Link to="/brochure" className="ml-1 px-3 py-2 bg-primary text-white text-[10px] font-semibold whitespace-nowrap">
               E-Brochure
             </Link>
           </nav>

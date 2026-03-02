@@ -67,9 +67,9 @@ const Scholarship = () => {
 
             {/* Right Image */}
             <div className="relative">
-              <div className="relative overflow-hidden rounded-lg shadow-lg">
+              <div className="relative">
                 <img
-                  src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop"
+                  src="/LifeatPCTE/image 9.webp"
                   alt="Students studying together"
                   className="w-full h-auto object-cover"
                 />
