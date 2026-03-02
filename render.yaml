@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: pcte-website
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pcte-db
+          property: connectionString
+      - key: NODE_ENV
+        value: production
+
+databases:
+  - name: pcte-db
+    plan: free
