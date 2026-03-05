@@ -17,12 +17,30 @@ import AdmissionsInquiry from "../components/AdmissionsInquiry";
 
 const Home = () => {
   const recruiters = [
-    "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg",
-    "https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg",
-    "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg",
-    "https://upload.wikimedia.org/wikipedia/commons/2/28/HDFC_Bank_Logo.svg",
-    "https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg",
-    "https://upload.wikimedia.org/wikipedia/commons/a/a0/Wipro_Primary_Logo_Color_RGB.svg",
+    "/Home page logos/Google.jpg.jpeg",
+    "/Home page logos/Microsoft.jpg.jpeg",
+    "/Home page logos/Amazon.jpg.jpeg",
+    "/Home page logos/Accenture.jpg (1).jpeg",
+    "/Home page logos/Airtel.jpg.jpeg",
+    "/Home page logos/Capgemini.jpg.jpeg",
+    "/Home page logos/Cognizant.jpg.jpeg",
+    "/Home page logos/Dell.jpg.jpeg",
+    "/Home page logos/Goldman Sachs.jpg.jpeg",
+    "/Home page logos/HCL.jpg.jpeg",
+    "/Home page logos/HDFC.jpg.jpeg",
+    "/Home page logos/IBM.jpg.jpeg",
+    "/Home page logos/ICICI Bank.jpg.jpeg",
+    "/Home page logos/TCS.jpg.jpeg",
+    "/Home page logos/Wipro.jpg.jpeg",
+    "/Home page logos/deloitte.jpg.jpeg",
+    "/Home page logos/infosys.jpg.jpeg",
+    "/Home page logos/Omni hotels.jpg.jpeg",
+    "/Home page logos/Oracle.jpg.jpeg",
+    "/Home page logos/Taj.jpg.jpeg",
+    "/Home page logos/The Residency Towers.jpg.jpeg",
+    "/Home page logos/The Ritz Carlton.jpg (1).jpeg",
+    "/Home page logos/jaro education.jpg.jpeg",
+    "/Home page logos/the oberoi.jpg.jpeg",
   ];
 
   const heroSlides = [
@@ -76,19 +94,21 @@ const Home = () => {
 
       {/* RECRUITERS */}
       <section className="py-10 bg-white overflow-hidden border-t">
-        <h3 className="text-center text-xl font-bold text-secondary mb-8">
+        <h1 className="text-primary uppercase tracking-widest text-1xl font-bold text-center mb-10">
           Our Leading Partners
-        </h3>
-        <div className="flex w-[200%] animate-marquee">
-          {[...recruiters, ...recruiters].map((logo, i) => (
+        </h1>
+        <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+          {[...recruiters, ...recruiters, ...recruiters].map((logo, i) => (
             <div
               key={i}
-              className="mx-10 w-32 h-20 flex items-center justify-center"
+              className="mx-12 w-48 h-24 flex items-center justify-center"
             >
               <img
                 src={logo}
                 alt="Recruiter"
-                className="object-contain h-full"
+                className="max-w-full max-h-full object-contain"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           ))}
@@ -99,22 +119,20 @@ const Home = () => {
       <section className="py-12 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
-            <h4 className="text-primary uppercase tracking-widest text-sm font-bold">
+            <h1 className="text-primary uppercase tracking-widest text-1xl font-bold text-center mb-6">
               Academic Programmes
-            </h4>
-            <h2 className="text-4xl font-bold text-secondary mt-2">
-              Our Programmes
-            </h2>
+            </h1>
+
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
             {coursesList.map((course, index) => (
               <Link
                 key={index}
                 to={course.path}
-                className="bg-white rounded-xl overflow-hidden border border-gray-100 group block hover:border-primary/30 transition-all duration-300"
+                className="bg-white rounded-xl overflow-hidden border border-gray-100 group block hover:border-primary/30 transition-all duration-300 flex flex-col h-full"
               >
-                <div className="aspect-video overflow-hidden">
+                <div className="aspect-[4/3] sm:aspect-video overflow-hidden">
                   <img
                     src={course.image}
                     alt={course.title}
@@ -127,14 +145,14 @@ const Home = () => {
                   />
                 </div>
 
-                <div className="p-5">
-                  <h3 className="text-secondary text-base font-bold leading-snug mb-3">
+                <div className="p-3 md:p-5 flex flex-col flex-grow">
+                  <h3 className="text-secondary text-xs sm:text-base font-bold leading-tight mb-2 flex-grow">
                     {course.title}
                   </h3>
-                  <div className="flex items-center text-primary text-xs font-bold uppercase tracking-wider group-hover:text-red-600 transition-colors">
+                  <div className="flex items-center text-primary text-[10px] sm:text-xs font-bold uppercase tracking-wider group-hover:text-red-600 transition-colors mt-auto">
                     View Details{" "}
                     <ArrowRight
-                      size={14}
+                      size={12}
                       className="ml-1 group-hover:translate-x-1 transition-transform"
                     />
                   </div>
@@ -155,8 +173,8 @@ const Home = () => {
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4 leading-tight">
               Ready to Shape Your Future? <br />
-              <span className="text-primary italic text-2xl md:text-3xl">
-                Admissions 2025–26 Now Open
+              <span className="text-primary text-2xl md:text-3xl">
+                Admissions 2026–27 Now Open
               </span>
             </h2>
             <p className="text-gray-300 text-base md:text-lg mb-8 leading-relaxed max-w-xl mx-auto">
@@ -164,8 +182,10 @@ const Home = () => {
               journey at PCTE and unlock endless possibilities for your career.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link
-                to="/admission/apply"
+              <a
+                href="https://crm.pcte.edu.in/form/C1776F3B-F400-4F6B-9D84-D2FB4D9A3BC8"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group relative inline-flex items-center justify-center px-8 py-3 bg-primary text-white font-bold uppercase text-sm tracking-wider rounded-full hover:bg-white hover:text-secondary transition-all duration-300 shadow-lg"
               >
                 Apply Now
@@ -173,7 +193,7 @@ const Home = () => {
                   className="ml-2 group-hover:translate-x-1 transition-transform"
                   size={18}
                 />
-              </Link>
+              </a>
               <Link
                 to="/admission"
                 className="inline-flex items-center justify-center px-8 py-3 border-2 border-white/30 text-white font-bold uppercase text-sm tracking-wider rounded-full hover:bg-white/10 transition-all duration-300"

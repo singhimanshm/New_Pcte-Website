@@ -5,8 +5,6 @@ import ScrollToTop from './components/ScrollToTop';
 
 // Main Pages
 import Home from './pages/Home';
-import About from './pages/About';
-import Courses from './pages/Courses';
 import Admission from './pages/Admission';
 import Placements from './pages/Placements';
 import Contact from './pages/Contact';
@@ -74,8 +72,6 @@ function App() {
         <Route element={<MainLayout />}>
           {/* Main Routes */}
           <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/courses" element={<Courses />} />
           <Route path="/admission" element={<Admission />} />
           <Route path="/placements" element={<Placements />} />
           <Route path="/contact" element={<Contact />} />

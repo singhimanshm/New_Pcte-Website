@@ -187,12 +187,14 @@ const LifeAtPCTE = () => {
               Join the vibrant community at PCTE and start your journey towards a global career.
             </p>
           </div>
-          <Link
-            to="/admission/apply"
+          <a
+            href="https://crm.pcte.edu.in/form/C1776F3B-F400-4F6B-9D84-D2FB4D9A3BC8"
+            target="_blank"
+            rel="noopener noreferrer"
             className="px-10 py-4 bg-[#880000] text-white font-bold uppercase tracking-widest rounded shadow-lg hover:bg-black transition-colors"
           >
             Apply Now
-          </Link>
+          </a>
         </div>
       </section>
     </div>

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --animate-marquee: marquee 10s linear infinite;
+  --animate-marquee: marquee 120s linear infinite;
 
   --color-primary: #aa182c;
   /* PCTE Red (Approximated) */
@@ -12,8 +12,8 @@
   --color-background: #ffffff;
   --color-foreground: #1a202c;
 
-  --font-sans: Arial, Helvetica, sans-serif;
-  --font-heading: Arial, Helvetica, sans-serif;
+  --font-sans: 'Inter', Arial, Helvetica, sans-serif;
+  --font-heading: 'Inter', Arial, Helvetica, sans-serif;
 
   --animate-fade-in: fade-in 0.5s ease-in-out;
   --animate-slide-down: slide-down 0.3s ease-out;

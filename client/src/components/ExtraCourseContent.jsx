@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Globe, HandCoins, Trophy, Handshake, CheckCircle } from 'lucide-react';
 
 // Swiper
@@ -8,24 +9,11 @@ import "swiper/css";
 import "swiper/css/effect-fade";
 
 import { facultyData } from '../constants/facultyData';
+import LazyImage from './LazyImage';
 
 const CourseWhyPCTE = ({ images }) => {
-    const defaultImages = [
-        {
-            desktop: "/courses/ExtraCoursesImages/ET-1-scaled.jpg.jpeg",
-            mobile: "/courses/ET-Mobile-1.webp"
-        },
-        {
-            desktop: "/courses/ExtraCoursesImages/ET-2-scaled.jpg.jpeg",
-            mobile: "/courses/ET-Mobile-2.webp"
-        },
-        {
-            desktop: "/courses/ExtraCoursesImages/ET-4-New-scaled.jpg.jpeg",
-            mobile: "/courses/ET-Mobile-4-New.webp"
-        }
-    ];
 
-    const slideImages = images && images.length > 0 ? images : defaultImages;
+    const slideImages = images && images.length > 0 ? images : [];
 
     return (
         <section className="py-16 md:py-24 bg-white overflow-hidden">
@@ -50,15 +38,23 @@ const CourseWhyPCTE = ({ images }) => {
                     >
                         {slideImages.map((slide, index) => (
                             <SwiperSlide key={index}>
-                                <div className="relative w-full h-full flex items-center justify-center">
-                                    <picture className="w-full h-full block">
-                                        <source media="(min-width: 1024px)" srcSet={slide.desktop} />
-                                        <img
-                                            src={slide.mobile}
-                                            alt={`Slide ${index + 1}`}
-                                            className="w-full h-full object-cover block mx-auto"
+                                <div className="relative w-full h-full overflow-hidden">
+                                    {/* Desktop Image (Visible on lg screens 1024px+) */}
+                                    <div className="hidden lg:block w-full h-full">
+                                        <LazyImage
+                                            src={encodeURI(slide.desktop)}
+                                            alt={`Desktop Slide ${index + 1}`}
+                                            className="w-full h-full object-cover"
                                         />
-                                    </picture>
+                                    </div>
+                                    {/* Mobile Image (Visible on screens smaller than 1024px) */}
+                                    <div className="block lg:hidden w-full h-full">
+                                        <LazyImage
+                                            src={encodeURI(slide.mobile)}
+                                            alt={`Mobile Slide ${index + 1}`}
+                                            className="w-full h-full object-cover"
+                                        />
+                                    </div>
                                 </div>
                             </SwiperSlide>
                         ))}
@@ -70,7 +66,9 @@ const CourseWhyPCTE = ({ images }) => {
 };
 
 const CourseFaculty = ({ department = 'engineering' }) => {
-    const faculty = facultyData[department] || facultyData['engineering'];
+    const faculty = (facultyData[department] || []).slice(0, 3);
+
+    if (faculty.length === 0) return null;
 
     return (
         <section className="py-16 md:py-24 bg-gray-50">
@@ -83,27 +81,30 @@ const CourseFaculty = ({ department = 'engineering' }) => {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
                     {faculty.map((f, i) => (
                         <div key={i} className="bg-white p-4 flex flex-col items-center text-center shadow-sm border border-gray-100 hover:shadow-md transition-shadow group">
-                            <div className="w-full aspect-[4/5] overflow-hidden bg-gray-100 mb-4">
+                            <Link
+                                to={`/faculty-profile/${department}`}
+                                className="w-full aspect-[4/5] overflow-hidden bg-gray-100 mb-4 block"
+                            >
                                 <img
                                     src={f.image}
                                     alt={f.name}
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     onError={(e) => { e.target.src = 'https://via.placeholder.com/150?text=' + f.name; }}
                                 />
-                            </div>
+                            </Link>
                             <div className="mb-4">
                                 <h4 className="font-bold text-gray-800 text-lg leading-tight">{f.name}</h4>
-                                <p className="text-xs text-[#a80d0d] mt-1 font-medium uppercase tracking-wide">{f.role}</p>
+                                <p className="text-xs text-[#a80d0d] mt-1 font-medium tracking-wide">{f.role}</p>
                             </div>
-                            <a
-                                href={`/faculty-profile/${department}`}
+                            <Link
+                                to={`/faculty-profile/${department}`}
                                 className="mt-auto px-6 py-2 border border-[#a80d0d] text-[#a80d0d] text-xs font-bold uppercase hover:bg-[#a80d0d] hover:text-white transition-all duration-300"
                             >
                                 View Profile
-                            </a>
+                            </Link>
                         </div>
                     ))}
                 </div>
@@ -172,32 +173,32 @@ const CourseRecruiters = ({ recruiters }) => {
                 </div>
 
                 {/* Recruiters Info */}
-                <div className="text-center max-w-5xl mx-auto mb-16">
-                    <h2 className="text-3xl md:text-4xl font-light text-gray-800">
-                        Our <span className="text-[#a80d0d] font-bold">Top Campus Recruiters</span>
+                <div className="text-center max-w-5xl mx-auto mb-16 px-6">
+                    <h2 className="text-primary uppercase tracking-widest text-1xl font-bold text-center mb-10">
+                        Our <span className="text-[#a80d0d] font-bold">Leading Partners</span>
                     </h2>
                     <p className="mt-8 text-gray-600 leading-relaxed text-sm md:text-base">
-                        Leading tech companies, startups, and global IT firms are among the top campus recruiters for the B.Tech
-                        in Computer Science Engineering Learning programs. They offer promising career opportunities in
+                        Leading tech companies, startups, and global IT firms are among the top campus recruiters for the academic
+                        Learning programs. They offer promising career opportunities in
                         software development, data science, machine learning, AI research, and cutting-edge technology roles.
                     </p>
                 </div>
-
             </div>
 
-            {/* Recruiters Marquee - Moved outside container for full-width scroll */}
+            {/* Recruiters Marquee - Outside container for full-width scroll */}
             {recruiters && recruiters.length > 0 && (
-                <div className="overflow-hidden border-t border-b py-10 mt-10">
-                    <div className="flex w-[400%] md:w-[200%] animate-marquee">
-                        {[...recruiters, ...recruiters, ...recruiters, ...recruiters].map((logo, i) => (
+                <div className="overflow-hidden border-t border-b py-10">
+                    <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+                        {[...recruiters, ...recruiters, ...recruiters].map((logo, i) => (
                             <div
                                 key={i}
-                                className="mx-6 md:mx-10 w-24 md:w-32 h-16 md:h-20 flex-shrink-0 flex items-center justify-center transition-all"
+                                className="mx-12 w-48 h-24 flex-shrink-0 flex items-center justify-center bg-white"
                             >
                                 <img
                                     src={logo}
                                     alt="Recruiter"
-                                    className="object-contain h-full"
+                                    className="max-w-full max-h-full object-contain"
+                                    loading="lazy"
                                 />
                             </div>
                         ))}
@@ -229,7 +230,7 @@ const CourseTabs = ({ tabs, content }) => {
                     ))}
                 </div>
                 <div className="bg-gray-50 p-8 md:p-10 rounded-xl border border-gray-100">
-                    <p className="text-gray-600 leading-relaxed text-base md:text-lg italic">
+                    <p className="text-gray-600 leading-relaxed text-base md:text-lg">
                         {content[activeTab]}
                     </p>
                 </div>

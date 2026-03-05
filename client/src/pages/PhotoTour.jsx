@@ -13,7 +13,7 @@ const PhotoTour = () => {
     { title: "MT Block", src: "/PHOTO-TOUR/MT_Block.jpg", path: "/infrastructure/mt-block" },
     { title: "Pharmacy Block", src: "/PHOTO-TOUR/Pharmacy_Block.jpg", path: "/infrastructure/pharmacy-block" },
     { title: "Outdoor Sports", src: "/PHOTO-TOUR/Outdoor.png", path: "/infrastructure/outdoor-sports" },
-    { title: "Campus 1", src: "/PHOTO-TOUR/DJI_0077-1-scaled-1.jpg", path: "/infrastructure/campus-1" },
+    { title: "Campus 1", src: "/PHOTO-TOUR/Campus1/DJI_0003.jpg", path: "/infrastructure/campus-1" },
     { title: "Canteen", src: "/PHOTO-TOUR/Canteen/77.jpg", path: "/infrastructure/canteen" },
   ];
 
@@ -54,6 +54,8 @@ const PhotoTour = () => {
                   src={item.src}
                   alt={item.title}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  loading="lazy"
+                  decoding="async"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-gray-300 bg-gray-200">

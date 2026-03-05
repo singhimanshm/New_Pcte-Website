@@ -43,7 +43,7 @@ const FacultyListing = () => {
                                     <p className="font-bold text-gray-900 text-xs md:text-sm leading-tight">
                                         {f.department}
                                     </p>
-                                    <p className="text-gray-400 italic text-xs mt-1">
+                                    <p className="text-gray-400 text-xs mt-1">
                                         {f.qualifications}
                                     </p>
                                 </div>

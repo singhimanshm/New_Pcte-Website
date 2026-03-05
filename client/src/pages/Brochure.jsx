@@ -209,14 +209,16 @@ const Brochure = () => {
               </div>
             </div>
 
-            {/* Submit Button */}
+            {/* Download Button */}
             <div className="pt-2">
-              <button
-                type="submit"
-                className="px-10 py-2.5 bg-[#8B0000] text-white font-bold uppercase tracking-widest rounded-sm hover:bg-red-800 transition-colors shadow-lg text-sm active:scale-95"
+              <a
+                href="/E-brouchers/pcte-brochure.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block px-10 py-2.5 bg-[#8B0000] text-white font-bold uppercase tracking-widest rounded-sm hover:bg-red-800 transition-colors shadow-lg text-sm active:scale-95 text-center"
               >
-                Download
-              </button>
+                Download Brochure
+              </a>
             </div>
           </form>
         </div>

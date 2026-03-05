@@ -48,9 +48,9 @@ const CourseDetail = () => {
                                 <Link to="/brochure" className="px-8 py-3 border-2 border-white font-semibold rounded hover:bg-white hover:text-black transition-all uppercase tracking-wider text-sm inline-block">
                                     Download E-Brochure
                                 </Link>
-                                <Link to="/admission/apply" className="px-8 py-3 bg-[#a80d0d] text-white font-semibold rounded hover:bg-red-800 transition-all uppercase tracking-wider text-sm inline-block">
+                                <a href="https://crm.pcte.edu.in/form/C1776F3B-F400-4F6B-9D84-D2FB4D9A3BC8" target="_blank" rel="noopener noreferrer" className="px-8 py-3 bg-[#a80d0d] text-white font-semibold rounded hover:bg-red-800 transition-all uppercase tracking-wider text-sm inline-block">
                                     Apply Now
-                                </Link>
+                                </a>
                             </div>
                         </div>
 
@@ -94,7 +94,7 @@ const CourseDetail = () => {
                                                 {openAccordion === index ? <X className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
                                             </button>
                                             {openAccordion === index && (
-                                                <div className="p-6 bg-gray-50 border-x border-b border-gray-200 text-gray-700 leading-relaxed text-base italic">
+                                                <div className="p-6 bg-gray-50 border-x border-b border-gray-200 text-gray-700 leading-relaxed text-base">
                                                     {item.content}
                                                 </div>
                                             )}

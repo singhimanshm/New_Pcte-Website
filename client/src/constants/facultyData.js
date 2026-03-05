@@ -12,7 +12,7 @@ export const facultyData = {
         {
             id: "kapil-prashar",
             name: "Dr. Kapil Prashar",
-            role: "Dean Engineering",
+            role: "Dean Academics",
             department: "Department of Engineering",
             qualifications: "M.Tech, Ph.D",
             image: "/courses/ExtraCoursesImages/DR.-KAPIL-PRASHAR-1-967x1024.jpg",
@@ -229,6 +229,16 @@ export const facultyData = {
         }
     ],
     "pharmacy": [
+
+        {
+            id: "dr-puneet",
+            name: "Dr. Puneet",
+            role: "Director ",
+            department: "Faculty of Pharmaceutical Sciences",
+            qualifications: "Ph.D",
+            image: "/courses/Pharmacy course/DrPuneet (1).webp",
+            bio: "Dr. Puneet brings extensive knowledge in pharmaceutical sciences and is committed to student mentorship."
+        },
         {
             id: "dr-anuradha",
             name: "Dr. Anuradha",
@@ -238,15 +248,7 @@ export const facultyData = {
             image: "/courses/Pharmacy course/DR.-ANURADHA-scaled-e1719294810370.webp",
             bio: "Dr. Anuradha is a highly experienced professor dedicated to pharmaceutical research and academic excellence."
         },
-        {
-            id: "dr-puneet",
-            name: "Dr. Puneet",
-            role: "Professor",
-            department: "Faculty of Pharmaceutical Sciences",
-            qualifications: "Ph.D",
-            image: "/courses/Pharmacy course/DrPuneet (1).webp",
-            bio: "Dr. Puneet brings extensive knowledge in pharmaceutical sciences and is committed to student mentorship."
-        },
+
         {
             id: "abhinav",
             name: "Mr. Abhinav",
@@ -487,5 +489,7 @@ export const facultyData = {
             image: "/courses/MBA/tavleen.webp",
             bio: "Ms. Tavleen is an Assistant Professor in the Department of Business Administration, focusing on management and leadership development."
         }
-    ]
+    ],
+    "bhmct": [],
+    "bajmc": []
 };

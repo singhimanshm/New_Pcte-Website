@@ -159,7 +159,7 @@ const ECell = () => {
               </div>
             ))}
           </div>
-          <p className="text-gray-600 mt-12 italic text-sm">
+          <p className="text-gray-600 mt-12 text-sm">
             competition held at IIT Ropar. PCTE also currently hosts six startup incubatees.
           </p>
         </div>

@@ -6,7 +6,7 @@ const AdmissionsInquiry = () => {
             <div className="container mx-auto px-4">
                 <div className="bg-secondary rounded-2xl overflow-hidden shadow-2xl flex flex-col lg:flex-row">
                     <div className="lg:w-1/2 p-12 text-white">
-                        <h2 className="text-4xl font-bold mb-6">Admissions Open for 2025</h2>
+                        <h2 className="text-4xl font-bold mb-6">Admissions Open for 2026</h2>
                         <p className="text-lg opacity-90 mb-8">
                             Take the first step towards a successful career. Our counselors are ready to help you choose the right program.
                         </p>
@@ -43,9 +43,14 @@ const AdmissionsInquiry = () => {
                                 </select>
                             </div>
                             <textarea placeholder="Your Message" rows="4" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none resize-none"></textarea>
-                            <button type="submit" className="w-full bg-primary text-white font-bold py-4 rounded-lg hover:bg-primary/90 transition-colors uppercase tracking-wider">
+                            <a
+                                href="https://crm.pcte.edu.in/form/C1776F3B-F400-4F6B-9D84-D2FB4D9A3BC8"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block w-full text-center bg-primary text-white font-bold py-4 rounded-lg hover:bg-primary/90 transition-colors uppercase tracking-wider"
+                            >
                                 Submit Inquiry
-                            </button>
+                            </a>
                         </form>
                     </div>
                 </div>
@@ -54,4 +59,4 @@ const AdmissionsInquiry = () => {
     );
 };
 
-export default AdmissionsInquiry;
+export default AdmissionsInquiry; 

@@ -1,5 +1,5 @@
 import React from 'react';
-import pctelogo from '@assets/Pcte_logo.jpg';
+import footerLogo from '@assets/Footer logo.png';
 
 import { Link } from 'react-router-dom';
 import { Facebook, Instagram, MapPin, Phone, Mail } from 'lucide-react';
@@ -8,19 +8,17 @@ const Footer = () => {
    return (
       <footer className="bg-[#0f0f0f] text-gray-400 font-sans pt-16 pb-12 border-t-4 border-primary">
          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-4 items-start">
                {/* Col 1: Contact Info */}
                <div className="space-y-6 lg:col-span-1">
                   {/* Logo Area */}
-                  <div className=" color-white">
+                  <div className="color-white">
                      <img
-                        src={pctelogo}
+                        src={footerLogo}
                         alt="PCTE Group of Institutes"
-                        className="h-14 w-auto object-contain"
+                        className="h-40 w-auto object-contain"
                      />
                   </div>
-
-
 
                   <div className="space-y-5 text-[13px] leading-relaxed">
                      <div className="flex items-center gap-3 group">
@@ -87,7 +85,7 @@ const Footer = () => {
                <div className="lg:pl-4">
                   <h3 className="text-primary text-lg font-bold mb-6 tracking-wide">For Students</h3>
                   <ul className="space-y-4 text-[13px]">
-                     <li><Link to="/admission/apply" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">Apply Now</Link></li>
+                     <li><a href="https://crm.pcte.edu.in/form/C1776F3B-F400-4F6B-9D84-D2FB4D9A3BC8" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">Apply Now</a></li>
                      <li><Link to="/admission" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">How to Apply?</Link></li>
                      <li><Link to="/admission" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">International Admissions</Link></li>
                      <li><Link to="/enquire" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">Reach a Counsellor</Link></li>

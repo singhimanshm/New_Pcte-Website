@@ -1,10 +1,28 @@
 const RECRUITERS = [
-    "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg",
-    "https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg",
-    "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg",
-    "https://upload.wikimedia.org/wikipedia/commons/2/28/HDFC_Bank_Logo.svg",
-    "https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg",
-    "https://upload.wikimedia.org/wikipedia/commons/a/a0/Wipro_Primary_Logo_Color_RGB.svg",
+    "/Home page logos/Google.jpg.jpeg",
+    "/Home page logos/Microsoft.jpg.jpeg",
+    "/Home page logos/Amazon.jpg.jpeg",
+    "/Home page logos/Accenture.jpg (1).jpeg",
+    "/Home page logos/Airtel.jpg.jpeg",
+    "/Home page logos/Capgemini.jpg.jpeg",
+    "/Home page logos/Cognizant.jpg.jpeg",
+    "/Home page logos/Dell.jpg.jpeg",
+    "/Home page logos/Goldman Sachs.jpg.jpeg",
+    "/Home page logos/HCL.jpg.jpeg",
+    "/Home page logos/HDFC.jpg.jpeg",
+    "/Home page logos/IBM.jpg.jpeg",
+    "/Home page logos/ICICI Bank.jpg.jpeg",
+    "/Home page logos/TCS.jpg.jpeg",
+    "/Home page logos/Wipro.jpg.jpeg",
+    "/Home page logos/deloitte.jpg.jpeg",
+    "/Home page logos/infosys.jpg.jpeg",
+    "/Home page logos/Omni hotels.jpg.jpeg",
+    "/Home page logos/Oracle.jpg.jpeg",
+    "/Home page logos/Taj.jpg.jpeg",
+    "/Home page logos/The Residency Towers.jpg.jpeg",
+    "/Home page logos/The Ritz Carlton.jpg (1).jpeg",
+    "/Home page logos/jaro education.jpg.jpeg",
+    "/Home page logos/the oberoi.jpg.jpeg",
 ];
 
 export const COURSES_DATA = {
@@ -48,6 +66,22 @@ export const COURSES_DATA = {
                 'Course Details': "The B.Tech in Computer Science and Engineering program at PCTE is a comprehensive curriculum that integrates theoretical knowledge with practical application. Students delve into core subjects such as Data Structures, Algorithms, Software Engineering, and Database Management Systems. Specializations in Artificial Intelligence, Machine Learning, Cloud Computing, and Cybersecurity allow students to tailor their education to their career aspirations. The program emphasizes project-based learning, ensuring students are well-equipped to tackle real-world challenges in the technology sector.",
                 'Why PCTE?': "PCTE Group of Institutes stands out for its commitment to excellence in technical education. With state-of-the-art labs, a robust industry-institute interface, and a faculty of experienced professionals, PCTE provides an environment where innovation thrives. Our students benefit from global exposure through international collaborations and exchange programs. The campus life is vibrant, with numerous student-led clubs and events that foster holistic development. PCTE is not just about academics; it's about preparing you for a successful and fulfilling career in the global tech industry."
             },
+            whyPCTEImages: [
+                {
+                    desktop: "/courses/CSE/ET-1.jpeg",
+                    mobile: "/courses/CSE/Etmobile-1.jpeg"
+                },
+                {
+                    desktop: "/courses/CSE/ET-2.jpeg",
+                    mobile: "/courses/CSE/Etmobile-2.jpeg"
+                },
+                {
+                    desktop: "/courses/CSE/ET-3.jpeg",
+                    mobile: "/courses/CSE/Etmobile-3.jpeg"
+                }
+
+
+            ],
             recruiters: RECRUITERS
         },
         "ai-ml": {
@@ -230,6 +264,17 @@ export const COURSES_DATA = {
                 { id: 'Course Details', label: 'Course Details' },
                 { id: 'Why PCTE?', label: 'Why PCTE?' }
             ],
+
+            whyPCTEImages: [
+                {
+                    desktop: "/courses/Cutt-scaled.webp",
+                    mobile: "/courses/ET-Mobile mech.jpg"
+                },
+                {
+                    desktop: "/courses/ET-3-scaled.webp",
+                    mobile: "/courses/Mech-mobile.jpg"
+                }
+            ],
             extraTabsContent: {
                 'BBA': "BBA at PCTE is designed to create future business leaders through a mix of theory, practical industry exposure, and entrepreneurship training. Our students engage in real-world decision-making through advanced business simulation software.",
                 'Course Details': "Develop the leadership, marketing, and management skills to excel in any corporate environment. The curriculum covers soft skills, leadership, financial literacy, and marketing strategy projects.",
@@ -276,6 +321,7 @@ export const COURSES_DATA = {
                 'Course Details': "Focus on mobile app development, database management, and web technologies. Explore the inner workings of operating systems and master software engineering practices.",
                 'Why PCTE?': "PCTE Group of Institutes stands out for its commitment to excellence in technical education with state-of-the-art labs and a robust industry-institute interface."
             },
+            facultyDepartment: "engineering",
             recruiters: RECRUITERS
         },
         "bcom": {
@@ -358,6 +404,7 @@ export const COURSES_DATA = {
                 'Course Details': "Gain experience in our broadcast studio, digital media lab, and learn investigative journalism. The course also covers public relations, advertising, and media ethics and law.",
                 'Why PCTE?': "PCTE Group of Institutes provides an environment where innovation thrives. Our students benefit from global exposure and numerous student-led clubs that foster holistic development."
             },
+            facultyDepartment: "bajmc",
             recruiters: RECRUITERS
         },
         "mls": {
@@ -457,18 +504,16 @@ export const COURSES_DATA = {
             },
             whyPCTEImages: [
                 {
-                    desktop: "/courses/Pharmacy course/Pharmacy-1-scaled.webp",
-                    mobile: "/courses/Pharmacy course/Pharmacy-1-scaled.webp"
+                    desktop: "/courses/Pharmacy course/Pharmacy-desktop.webp",
+                    mobile: "/courses/Pharmacy course/Pharmacy1.jpeg"
                 },
+
                 {
-                    desktop: "/courses/Pharmacy course/Class-scaled (1).webp",
-                    mobile: "/courses/Pharmacy course/Class-scaled (1).webp"
-                },
-                {
-                    desktop: "/courses/Pharmacy course/Pharmacy-2-scaled (2).webp",
-                    mobile: "/courses/Pharmacy course/Pharmacy-2-scaled (2).webp"
+                    desktop: "/courses/Pharmacy course/Pharmacy2-desktop.webp",
+                    mobile: "/courses/Pharmacy course/Pharmacy2.jpeg"
                 }
             ],
+
             facultyDepartment: "pharmacy",
             recruiters: RECRUITERS
         },
@@ -567,6 +612,7 @@ export const COURSES_DATA = {
                 'Course Details': "Gain experience in our culinary arts kitchen, front office lab, and housekeeping management. The program also covers food & beverage service and hospitality marketing.",
                 'Why PCTE?': "PCTE Group of Institutes is known for its hospitality excellence, providing industry-standard commercial kitchens and training restaurants for practical learning."
             },
+            facultyDepartment: "bhmct",
             recruiters: RECRUITERS
         },
         "bttm": {
@@ -665,15 +711,15 @@ export const COURSES_DATA = {
             whyPCTEImages: [
                 {
                     desktop: "/courses/MBA/Mba-1-New-scaled (1).webp",
-                    mobile: "/courses/MBA/Mba-1-New-scaled (1).webp"
+                    mobile: "/courses/MBA/ MobileA.jpeg"
                 },
                 {
                     desktop: "/courses/MBA/Mba-3-scaled (1).webp",
-                    mobile: "/courses/MBA/Mba-3-scaled (1).webp"
+                    mobile: "/courses/MBA/ Mobile2.jpeg"
                 },
                 {
                     desktop: "/courses/MBA/Mba-4-scaled (3).webp",
-                    mobile: "/courses/MBA/Mba-4-scaled (3).webp"
+                    mobile: "/courses/MBA/ Mobile3.jpeg"
                 }
             ],
             facultyDepartment: "mba",
@@ -726,15 +772,15 @@ export const COURSES_DATA = {
             whyPCTEImages: [
                 {
                     desktop: "/courses/MBA/Mba-1-New-scaled (1).webp",
-                    mobile: "/courses/MBA/Mba-1-New-scaled (1).webp"
+                    mobile: "/courses/MBA/ MobileA.jpeg"
                 },
                 {
                     desktop: "/courses/MBA/Mba-3-scaled (1).webp",
-                    mobile: "/courses/MBA/Mba-3-scaled (1).webp"
+                    mobile: "/courses/MBA/ Mobile2.jpeg"
                 },
                 {
                     desktop: "/courses/MBA/Mba-4-scaled (3).webp",
-                    mobile: "/courses/MBA/Mba-4-scaled (3).webp"
+                    mobile: "/courses/MBA/ Mobile3.jpeg"
                 }
             ],
             facultyDepartment: "mba",
@@ -777,21 +823,18 @@ export const COURSES_DATA = {
                 { id: 'Why PCTE?', label: 'Why PCTE?' }
             ],
 
-
             whyPCTEImages: [
                 {
-                    desktop: "/courses/Pharmacy course/Pharmacy-1-scaled.webp",
-                    mobile: "/courses/Pharmacy course/Pharmacy-1-scaled.webp"
+                    desktop: "/courses/Pharmacy course/Pharmacy-desktop.webp",
+                    mobile: "/courses/Pharmacy course/Pharmacy1.jpeg"
                 },
+
                 {
-                    desktop: "/courses/Pharmacy course/Class-scaled (1).webp",
-                    mobile: "/courses/Pharmacy course/Class-scaled (1).webp"
-                },
-                {
-                    desktop: "/courses/Pharmacy course/Pharmacy-2-scaled (2).webp",
-                    mobile: "/courses/Pharmacy course/Pharmacy-2-scaled (2).webp"
+                    desktop: "/courses/Pharmacy course/Pharmacy2-desktop.webp",
+                    mobile: "/courses/Pharmacy course/Pharmacy2.jpeg"
                 }
             ],
+
             facultyDepartment: "pharmacy",
 
             extraTabsContent: {

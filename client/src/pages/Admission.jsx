@@ -21,7 +21,7 @@ const Admission = () => {
       title: "Fill Application",
       description: "Complete the online application form with your personal and academic details accurately.",
       icon: <FileText className="w-6 h-6 text-white" />,
-      link: "/admission/apply",
+      link: "https://crm.pcte.edu.in/form/C1776F3B-F400-4F6B-9D84-D2FB4D9A3BC8",
       color: "bg-[#880000]"
     },
     {
@@ -37,7 +37,7 @@ const Admission = () => {
       title: "Submit Documents",
       description: "Upload necessary documents including certificates, ID proof, and photographs for verification.",
       icon: <UserCheck className="w-6 h-6 text-white" />,
-      link: "/admission/apply",
+      link: "https://crm.pcte.edu.in/form/C1776F3B-F400-4F6B-9D84-D2FB4D9A3BC8",
       color: "bg-[#880000]"
     },
     {
@@ -53,7 +53,7 @@ const Admission = () => {
   const quickLinks = [
     { title: "Scholarship Scheme", link: "/admission/scholarship", icon: <Gift size={20} /> },
     { title: "Pay Online", link: "/admission/pay", icon: <CreditCard size={20} /> },
-    { title: "Apply Now", link: "/admission/apply", icon: <ArrowRight size={20} /> },
+    { title: "Apply Now", link: "https://crm.pcte.edu.in/form/C1776F3B-F400-4F6B-9D84-D2FB4D9A3BC8", icon: <ArrowRight size={20} /> },
     { title: "Admission FAQs", link: "/contact/details", icon: <HelpCircle size={20} /> }
   ];
 
@@ -67,7 +67,7 @@ const Admission = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-white text-3xl md:text-5xl font-bold uppercase tracking-wide"
           >
-            Admissions 2025-26
+            Admissions 2026-27
           </motion.h1>
         </div>
       </section>
@@ -116,12 +116,14 @@ const Admission = () => {
                 <span className="text-gray-800 font-medium">Expert Guidance from Admission Counselors</span>
               </div>
             </div>
-            <Link
-              to="/admission/apply"
+            <a
+              href="https://crm.pcte.edu.in/form/C1776F3B-F400-4F6B-9D84-D2FB4D9A3BC8"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center px-8 py-4 bg-[#880000] text-white font-bold uppercase tracking-widest text-sm rounded shadow-lg hover:bg-black transition-all"
             >
               Start Application <ArrowRight size={18} className="ml-2" />
-            </Link>
+            </a>
           </motion.div>
 
           <motion.div
@@ -139,7 +141,7 @@ const Admission = () => {
               />
               <div className="absolute bottom-6 right-6 bg-white p-6 rounded-lg shadow-xl z-20 border-l-4 border-[#880000] hidden md:block">
                 <div className="text-[#880000] font-black text-2xl">OPEN</div>
-                <div className="text-gray-400 text-xs font-bold uppercase tracking-widest">Enrollment 2025</div>
+                <div className="text-gray-400 text-xs font-bold uppercase tracking-widest">Enrollment 2026</div>
               </div>
             </div>
           </motion.div>
@@ -177,9 +179,15 @@ const Admission = () => {
                 <p className="text-gray-500 text-sm leading-relaxed mb-6">
                   {step.description}
                 </p>
-                <Link to={step.link} className="inline-flex items-center text-xs font-bold text-[#880000] uppercase tracking-widest group/link">
-                  Learn More <ArrowRight size={14} className="ml-1 group-hover/link:translate-x-1 transition-transform" />
-                </Link>
+                {step.link.startsWith('http') ? (
+                  <a href={step.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs font-bold text-[#880000] uppercase tracking-widest group/link">
+                    Learn More <ArrowRight size={14} className="ml-1 group-hover/link:translate-x-1 transition-transform" />
+                  </a>
+                ) : (
+                  <Link to={step.link} className="inline-flex items-center text-xs font-bold text-[#880000] uppercase tracking-widest group/link">
+                    Learn More <ArrowRight size={14} className="ml-1 group-hover/link:translate-x-1 transition-transform" />
+                  </Link>
+                )}
               </motion.div>
             ))}
           </div>
@@ -221,18 +229,35 @@ const Admission = () => {
         {/* Quick Links Section */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {quickLinks.map((item, idx) => (
-            <Link
-              key={idx}
-              to={item.link}
-              className="group p-6 bg-gray-50 border border-gray-100 rounded-lg text-center hover:bg-white hover:shadow-md hover:border-[#880000] transition-all"
-            >
-              <div className="w-10 h-10 mx-auto mb-4 bg-white text-[#880000] rounded-full flex items-center justify-center border border-gray-100 group-hover:bg-[#880000] group-hover:text-white transition-all">
-                {item.icon}
-              </div>
-              <span className="font-bold text-gray-800 group-hover:text-[#880000] transition-colors uppercase tracking-wider text-xs">
-                {item.title}
-              </span>
-            </Link>
+            item.link.startsWith('http') ? (
+              <a
+                key={idx}
+                href={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group p-6 bg-gray-50 border border-gray-100 rounded-lg text-center hover:bg-white hover:shadow-md hover:border-[#880000] transition-all"
+              >
+                <div className="w-10 h-10 mx-auto mb-4 bg-white text-[#880000] rounded-full flex items-center justify-center border border-gray-100 group-hover:bg-[#880000] group-hover:text-white transition-all">
+                  {item.icon}
+                </div>
+                <span className="font-bold text-gray-800 group-hover:text-[#880000] transition-colors uppercase tracking-wider text-xs">
+                  {item.title}
+                </span>
+              </a>
+            ) : (
+              <Link
+                key={idx}
+                to={item.link}
+                className="group p-6 bg-gray-50 border border-gray-100 rounded-lg text-center hover:bg-white hover:shadow-md hover:border-[#880000] transition-all"
+              >
+                <div className="w-10 h-10 mx-auto mb-4 bg-white text-[#880000] rounded-full flex items-center justify-center border border-gray-100 group-hover:bg-[#880000] group-hover:text-white transition-all">
+                  {item.icon}
+                </div>
+                <span className="font-bold text-gray-800 group-hover:text-[#880000] transition-colors uppercase tracking-wider text-xs">
+                  {item.title}
+                </span>
+              </Link>
+            )
           ))}
         </div>
 

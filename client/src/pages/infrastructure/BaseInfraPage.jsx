@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import LazyImage from '../../components/LazyImage';
 
 const BaseInfraPage = ({ title, images = [] }) => {
     const [selectedImage, setSelectedImage] = useState(null);
@@ -8,7 +9,7 @@ const BaseInfraPage = ({ title, images = [] }) => {
         window.scrollTo(0, 0);
     }, []);
 
-    // Disable scroll when image is open
+    // Disable scroll when lightbox is open
     useEffect(() => {
         if (selectedImage) {
             document.body.style.overflow = 'hidden';
@@ -20,7 +21,6 @@ const BaseInfraPage = ({ title, images = [] }) => {
         };
     }, [selectedImage]);
 
-    // Use dummy images if none provided to show the layout
     const displayImages = images.length > 0 ? images : Array(12).fill(null);
 
     return (
@@ -34,7 +34,7 @@ const BaseInfraPage = ({ title, images = [] }) => {
                 </div>
             </section>
 
-            {/* Breadcrumb Section */}
+            {/* Breadcrumb */}
             <nav className="border-b border-gray-100 bg-white shadow-sm">
                 <div className="container mx-auto px-4 py-3 text-sm text-gray-400">
                     <div className="flex items-center space-x-2">
@@ -47,43 +47,38 @@ const BaseInfraPage = ({ title, images = [] }) => {
                 </div>
             </nav>
 
-            {/* Image Gallery Section */}
-            <main className="container mx-auto px-4 py-12 md:py-16">
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            {/* Image Gallery */}
+            <main className="container mx-auto px-4 py-8 md:py-12">
+                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
                     {displayImages.map((src, index) => (
                         <div
                             key={index}
-                            className="group relative aspect-square overflow-hidden rounded-lg bg-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer"
+                            className="group relative overflow-hidden rounded-md bg-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer"
+                            style={{ aspectRatio: '4/3' }}
                             onClick={() => src && setSelectedImage(src)}
                         >
                             {src ? (
-                                <img
+                                <LazyImage
                                     src={src}
                                     alt={`${title} ${index + 1}`}
-                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                                 />
                             ) : (
-                                <div className="w-full h-full flex flex-col items-center justify-center text-gray-300 bg-gray-50 border-2 border-dashed border-gray-200 group-hover:bg-gray-100 transition-colors">
-                                    <svg className="w-10 h-10 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                /* Placeholder for empty-image state */
+                                <div className="w-full h-full flex flex-col items-center justify-center text-gray-300 bg-gray-50 border-2 border-dashed border-gray-200">
+                                    <svg className="w-8 h-8 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1"
+                                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                     </svg>
-                                    <span className="text-xs font-medium uppercase tracking-wider">Image Placeholder</span>
-                                </div>
-                            )}
-                            {/* Overlay on hover */}
-                            {src && (
-                                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                    <button className="bg-white text-black px-4 py-2 rounded-full text-sm font-semibold transform translate-y-4 group-hover:translate-y-0 transition-transform">
-                                        View Large
-                                    </button>
+                                    <span className="text-xs font-medium uppercase tracking-wider">No Image</span>
                                 </div>
                             )}
                         </div>
                     ))}
                 </div>
 
-                {/* Navigation back */}
-                <div className="mt-16 text-center">
+                {/* Back navigation */}
+                <div className="mt-12 text-center">
                     <Link
                         to="/photo-tour"
                         className="inline-flex items-center text-red-700 font-bold hover:gap-2 transition-all"
@@ -99,7 +94,7 @@ const BaseInfraPage = ({ title, images = [] }) => {
             {/* Lightbox / Modal */}
             {selectedImage && (
                 <div
-                    className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 md:p-8 animate-in fade-in duration-300"
+                    className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 md:p-8"
                     onClick={() => setSelectedImage(null)}
                 >
                     <button
@@ -111,12 +106,15 @@ const BaseInfraPage = ({ title, images = [] }) => {
                         </svg>
                     </button>
 
-                    <div className="relative max-w-5xl max-h-full flex items-center justify-center animate-in zoom-in-95 duration-300">
+                    <div
+                        className="relative max-w-5xl max-h-full flex items-center justify-center"
+                        onClick={(e) => e.stopPropagation()}
+                    >
                         <img
                             src={selectedImage}
-                            alt="Full width view"
+                            alt="Full size view"
                             className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
-                            onClick={(e) => e.stopPropagation()}
+                            decoding="async"
                         />
                     </div>
                 </div>

@@ -40,24 +40,32 @@ const CoursePlacement = ({ title, desktopImg, mobileImg }) => (
 const Placements = () => {
   const PLACEMENTS_BASE = "/placements";
 
-  const recruitersList = [
-    "Airtel.jpg",
-    "Amazon (1).jpg",
-    "Capgemini.jpg",
-    "Goldman-Sachs.jpg",
-    "IBM.jpg",
-    "ICICI-Bank.jpg",
-    "Microsoft.jpg",
-    "TCS.jpg",
-    "Wipro-1.jpg",
-    "cisco.jpg",
-    "deloitte-1.jpg",
-    "infosys.jpg",
+  const recruiters = [
+    "/Home page logos/Google.jpg.jpeg",
+    "/Home page logos/Microsoft.jpg.jpeg",
+    "/Home page logos/Amazon.jpg.jpeg",
+    "/Home page logos/Accenture.jpg (1).jpeg",
+    "/Home page logos/Airtel.jpg.jpeg",
+    "/Home page logos/Capgemini.jpg.jpeg",
+    "/Home page logos/Cognizant.jpg.jpeg",
+    "/Home page logos/Dell.jpg.jpeg",
+    "/Home page logos/Goldman Sachs.jpg.jpeg",
+    "/Home page logos/HCL.jpg.jpeg",
+    "/Home page logos/HDFC.jpg.jpeg",
+    "/Home page logos/IBM.jpg.jpeg",
+    "/Home page logos/ICICI Bank.jpg.jpeg",
+    "/Home page logos/TCS.jpg.jpeg",
+    "/Home page logos/Wipro.jpg.jpeg",
+    "/Home page logos/deloitte.jpg.jpeg",
+    "/Home page logos/infosys.jpg.jpeg",
+    "/Home page logos/Omni hotels.jpg.jpeg",
+    "/Home page logos/Oracle.jpg.jpeg",
+    "/Home page logos/Taj.jpg.jpeg",
+    "/Home page logos/The Residency Towers.jpg.jpeg",
+    "/Home page logos/The Ritz Carlton.jpg (1).jpeg",
+    "/Home page logos/jaro education.jpg.jpeg",
+    "/Home page logos/the oberoi.jpg.jpeg",
   ];
-
-  const logos = recruitersList.map(
-    (logo) => `${PLACEMENTS_BASE}/recruiters/${logo}`
-  );
 
   const studentHighlights = [
     `${PLACEMENTS_BASE}/students/Chandeep.webp`,
@@ -81,42 +89,42 @@ const Placements = () => {
 
   const coursePlacements = [
     {
-      title: "PCTE MBA PLACEMENTS",
+      title: " MBA PLACEMENTS",
       desktopImg: `${PLACEMENTS_BASE}/students/MBA-1.jpg`,
       mobileImg: `${PLACEMENTS_BASE}/students/MBA-vertical.jpg`,
     },
     {
-      title: "PCTE HM PLACEMENTS",
+      title: "HM PLACEMENTS",
       desktopImg: `${PLACEMENTS_BASE}/students/Hm (2).jpg`,
       mobileImg: `${PLACEMENTS_BASE}/students/HM-vertical.jpg`,
     },
     {
-      title: "PCTE BCOM PLACEMENTS",
+      title: " BCOM PLACEMENTS",
       desktopImg: `${PLACEMENTS_BASE}/students/B-Com.jpg`,
       mobileImg: `${PLACEMENTS_BASE}/students/B-Com-vertical.jpg`,
     },
     {
-      title: "PCTE CSE/IT PLACEMENTS",
+      title: "CSE/IT PLACEMENTS",
       desktopImg: `${PLACEMENTS_BASE}/students/CSE (1).jpg`,
       mobileImg: `${PLACEMENTS_BASE}/students/CSE-vertical.jpg`,
     },
     {
-      title: "PCTE FD PLACEMENTS",
+      title: "FD PLACEMENTS",
       desktopImg: `${PLACEMENTS_BASE}/students/FD.jpg`,
       mobileImg: `${PLACEMENTS_BASE}/students/Fd-vertical.jpg`,
     },
     {
-      title: "PCTE BAJMC PLACEMENTS",
+      title: "BAJMC PLACEMENTS",
       desktopImg: `${PLACEMENTS_BASE}/students/BJAMC-1 (1).jpg`,
       mobileImg: `${PLACEMENTS_BASE}/students/BJAMC vertical.jpg`,
     },
     {
-      title: "PCTE BTTM PLACEMENTS",
+      title: "BTTM PLACEMENTS",
       desktopImg: `${PLACEMENTS_BASE}/students/BTTM-1 (1).jpg`,
       mobileImg: `${PLACEMENTS_BASE}/students/BTTM vertical.jpg`,
     },
     {
-      title: "PCTE PHARMACY PLACEMENTS",
+      title: "PHARMACY PLACEMENTS",
       desktopImg: `${PLACEMENTS_BASE}/students/B-pharma.jpg`,
       mobileImg: `${PLACEMENTS_BASE}/students/B-PHAR vertical.jpg`,
     },
@@ -135,35 +143,25 @@ const Placements = () => {
       </section>
 
       {/* ================= RECRUITERS ================= */}
-      <section className="py-14">
-        <h2 className="text-center text-sm md:text-base font-bold text-gray-500 uppercase tracking-widest mb-10">
-          Our Leading Recruiters
-        </h2>
-
-        <div className="max-w-6xl mx-auto px-4">
-          <Swiper
-            modules={[Autoplay]}
-            autoplay={{ delay: 1800, disableOnInteraction: false }}
-            loop
-            slidesPerView={2}
-            spaceBetween={30}
-            breakpoints={{
-              640: { slidesPerView: 3 },
-              1024: { slidesPerView: 5 },
-            }}
-          >
-            {logos.map((logo, idx) => (
-              <SwiperSlide key={idx}>
-                <div className="flex justify-center items-center p-4">
-                  <img
-                    src={logo}
-                    alt="Recruiter"
-                    className="h-16 md:h-20 w-auto object-contain"
-                  />
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+      <section className="py-10 bg-white overflow-hidden border-t">
+        <h1 className="text-primary uppercase tracking-widest text-1xl font-bold text-center mb-10">
+          Our Leading Partners
+        </h1>
+        <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+          {[...recruiters, ...recruiters, ...recruiters].map((logo, i) => (
+            <div
+              key={i}
+              className="mx-12 w-48 h-24 flex items-center justify-center font-bold"
+            >
+              <img
+                src={logo}
+                alt="Recruiter"
+                className="max-w-full max-h-full object-contain"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ))}
         </div>
       </section>
 
