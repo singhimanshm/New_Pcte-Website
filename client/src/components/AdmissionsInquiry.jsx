@@ -25,33 +25,15 @@ const AdmissionsInquiry = () => {
                             </li>
                         </ul>
                     </div>
-                    <div className="lg:w-1/2 bg-gray-50 p-12">
-                        <h3 className="text-2xl font-bold text-secondary mb-6">Enquire Now</h3>
-                        <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <input type="text" placeholder="Full Name" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" required />
-                                <input type="email" placeholder="Email Address" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" required />
-                            </div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <input type="tel" placeholder="Phone Number" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" required />
-                                <select className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none bg-white">
-                                    <option>Select Course</option>
-                                    <option>MBA</option>
-                                    <option>B.Tech CSE</option>
-                                    <option>BBA</option>
-                                    <option>Hotel Management</option>
-                                </select>
-                            </div>
-                            <textarea placeholder="Your Message" rows="4" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent outline-none resize-none"></textarea>
-                            <a
-                                href="https://crm.pcte.edu.in/form/C1776F3B-F400-4F6B-9D84-D2FB4D9A3BC8"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="block w-full text-center bg-primary text-white font-bold py-4 rounded-lg hover:bg-primary/90 transition-colors uppercase tracking-wider"
-                            >
-                                Submit Inquiry
-                            </a>
-                        </form>
+                    <div className="lg:w-1/2 bg-gray-50 p-4">
+                        <iframe
+                            src="https://crm.pcte.edu.in/form/C1776F3B-F400-4F6B-9D84-D2FB4D9A3BC8"
+                            width="100%"
+                            height="600"
+                            frameBorder="0"
+                            style={{ border: 'none', borderRadius: '8px' }}
+                            title="Admission Enquiry Form 2026"
+                        />
                     </div>
                 </div>
             </div>
@@ -59,4 +41,4 @@ const AdmissionsInquiry = () => {
     );
 };
 
-export default AdmissionsInquiry; 
+export default AdmissionsInquiry;

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
-import { ChevronDown, Plus, X } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
 import { COURSES_DATA } from '../constants/coursesData';
 import { ExtraCourseContent } from '../components/ExtraCourseContent';
 
@@ -20,16 +20,6 @@ const CourseDetail = () => {
     if (!course) {
         return <Navigate to="/" replace />;
     }
-
-    const countries = [
-        "India", "United States", "Canada", "United Kingdom", "Australia",
-        "Germany", "France", "United Arab Emirates", "Singapore", "Others"
-    ];
-
-    const programsList = [
-        "B.TECH(CSE)", "B.TECH AI & ML", "B.TECH(ME)", "B.TECH(CE)",
-        "BCA", "MCA", "MBA", "MBA - IB", "BBA", "B.Sc.MLS", "BTTM", "BHMCT", "BAJMC", "D.PHARMACY"
-    ];
 
     return (
         <div className="font-sans antialiased bg-white">
@@ -110,54 +100,15 @@ const CourseDetail = () => {
 
                         {/* Right Form Sidebar */}
                         <div className="lg:w-1/3">
-                            <div className="bg-white p-8 rounded-lg shadow-2xl border border-gray-50 sticky top-10">
-                                <form className="space-y-8">
-                                    <div className="relative">
-                                        <label className="block text-gray-400 text-sm mb-1">Enter Full Name *</label>
-                                        <input type="text" className="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-[#a80d0d]" />
-                                    </div>
-
-                                    <div>
-                                        <label className="block text-gray-400 text-sm mb-1">Phone *</label>
-                                        <div className="flex gap-2">
-                                            <span className="flex items-center gap-1 text-gray-500 border-b border-gray-300 pb-2">🇮🇳 <ChevronDown size={14} /></span>
-                                            <input type="tel" className="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-[#a80d0d]" />
-                                        </div>
-                                    </div>
-
-                                    <div>
-                                        <label className="block text-gray-400 text-sm mb-1">Email Address *</label>
-                                        <input type="email" className="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-[#a80d0d]" />
-                                    </div>
-
-                                    <div>
-                                        <label className="block text-gray-400 text-sm mb-1">Program of Interest *</label>
-                                        <select className="w-full border-b border-gray-300 py-2 text-gray-600 focus:outline-none bg-transparent appearance-none cursor-pointer">
-                                            <option value="">Enter the program of interest</option>
-                                            {programsList.map((p, i) => <option key={i} value={p}>{p}</option>)}
-                                        </select>
-                                    </div>
-
-                                    <div>
-                                        <label className="block text-gray-400 text-sm mb-1">Country</label>
-                                        <select className="w-full border-b border-gray-300 py-2 text-gray-600 focus:outline-none bg-transparent appearance-none cursor-pointer">
-                                            <option value="">Select country</option>
-                                            {countries.map((c, i) => <option key={i} value={c}>{c}</option>)}
-                                        </select>
-                                    </div>
-
-                                    <div className="bg-white border border-gray-200 p-4 flex items-center justify-between rounded shadow-sm">
-                                        <div className="flex items-center gap-3">
-                                            <input type="checkbox" className="w-6 h-6 border-gray-300 rounded" />
-                                            <span className="text-sm text-gray-600">I'm not a robot</span>
-                                        </div>
-                                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/RecaptchaLogo.svg" alt="reCAPTCHA" className="w-8 h-8 opacity-60" />
-                                    </div>
-
-                                    <button className="bg-[#a80d0d] text-white w-full py-4 rounded font-bold uppercase tracking-widest text-lg hover:bg-red-800 transition-all shadow-md active:scale-95">
-                                        Send Message
-                                    </button>
-                                </form>
+                            <div className="bg-white rounded-lg shadow-2xl border border-gray-50 sticky top-10 overflow-hidden">
+                                <iframe
+                                    src="https://crm.pcte.edu.in/form/C1776F3B-F400-4F6B-9D84-D2FB4D9A3BC8"
+                                    width="100%"
+                                    height="600"
+                                    frameBorder="0"
+                                    style={{ border: 'none', borderRadius: '8px' }}
+                                    title="Admission Enquiry Form 2026"
+                                />
                             </div>
                         </div>
 

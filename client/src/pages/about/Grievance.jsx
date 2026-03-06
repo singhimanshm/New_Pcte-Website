@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageSquare, Mail, Phone } from 'lucide-react';
+import { MessageSquare } from 'lucide-react';
 
 const Grievance = () => {
   return (
@@ -22,28 +22,15 @@ const Grievance = () => {
               </p>
             </div>
 
-            <div className="bg-white border-2 border-primary rounded-lg p-8">
-              <form className="space-y-6">
-                <div>
-                  <label className="block text-sm font-semibold text-secondary mb-2">Name</label>
-                  <input type="text" className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-secondary mb-2">Email</label>
-                  <input type="email" className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-secondary mb-2">Phone</label>
-                  <input type="tel" className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-secondary mb-2">Grievance Details</label>
-                  <textarea rows="6" className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary"></textarea>
-                </div>
-                <button type="submit" className="w-full px-6 py-3 bg-primary text-white font-bold uppercase hover:bg-red-800 transition-colors rounded-sm">
-                  Submit Grievance
-                </button>
-              </form>
+            <div className="bg-white border-2 border-primary rounded-lg overflow-hidden">
+              <iframe
+                src="https://crm.pcte.edu.in/form/C1776F3B-F400-4F6B-9D84-D2FB4D9A3BC8"
+                width="100%"
+                height="600"
+                frameBorder="0"
+                style={{ border: 'none', borderRadius: '8px' }}
+                title="Admission Enquiry Form 2026"
+              />
             </div>
           </div>
         </div>
@@ -53,4 +40,3 @@ const Grievance = () => {
 };
 
 export default Grievance;
-

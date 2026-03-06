@@ -73,11 +73,11 @@ export const COURSES_DATA = {
                 },
                 {
                     desktop: "/courses/CSE/ET-2.jpeg",
-                    mobile: "/courses/CSE/Etmobile-2.jpeg"
+                    mobile: "/courses/CSE/ETmobile-2.jpeg"
                 },
                 {
                     desktop: "/courses/CSE/ET-3.jpeg",
-                    mobile: "/courses/CSE/Etmobile-3.jpeg"
+                    mobile: "/courses/CSE/ETmobile-3.jpeg"
                 }
 
 
@@ -123,6 +123,23 @@ export const COURSES_DATA = {
                 'Course Details': "Our AI & ML program focus on machine learning algorithms, neural networks, and AI-driven solutions for real-world problems. The curriculum covers deep learning, natural language processing, and computer vision, ensuring students are ready for the frontier of technology.",
                 'Why PCTE?': "PCTE Group of Institutes stands out for its commitment to excellence in technical education. With state-of-the-art labs, a robust industry-institute interface, and a faculty of experienced professionals, PCTE provides an environment where innovation thrives. Our students benefit from global exposure through international collaborations."
             },
+
+            whyPCTEImages: [
+                {
+                    desktop: "/courses/CSE/ET-1.jpeg",
+                    mobile: "/courses/CSE/Etmobile-1.jpeg"
+                },
+                {
+                    desktop: "/courses/CSE/ET-2.jpeg",
+                    mobile: "/courses/CSE/ETmobile-2.jpeg"
+                },
+                {
+                    desktop: "/courses/CSE/ET-3.jpeg",
+                    mobile: "/courses/CSE/ETmobile-3.jpeg"
+                }
+
+
+            ],
             recruiters: RECRUITERS
         },
         "mechanical": {
@@ -321,6 +338,23 @@ export const COURSES_DATA = {
                 'Course Details': "Focus on mobile app development, database management, and web technologies. Explore the inner workings of operating systems and master software engineering practices.",
                 'Why PCTE?': "PCTE Group of Institutes stands out for its commitment to excellence in technical education with state-of-the-art labs and a robust industry-institute interface."
             },
+
+            whyPCTEImages: [
+                {
+                    desktop: "/courses/CSE/ET-1.jpeg",
+                    mobile: "/courses/CSE/Etmobile-1.jpeg"
+                },
+                {
+                    desktop: "/courses/CSE/ET-2.jpeg",
+                    mobile: "/courses/CSE/ETmobile-2.jpeg"
+                },
+                {
+                    desktop: "/courses/CSE/ET-3.jpeg",
+                    mobile: "/courses/CSE/ETmobile-3.jpeg"
+                }
+
+
+            ],
             facultyDepartment: "engineering",
             recruiters: RECRUITERS
         },
@@ -558,17 +592,14 @@ export const COURSES_DATA = {
             },
             whyPCTEImages: [
                 {
-                    desktop: "/courses/FD/FD-1-scaled (1).webp",
-                    mobile: "/courses/FD/FD-1-scaled (1).webp"
+                    desktop: "/courses/FD/fd-dk-1.jpeg",
+                    mobile: "/courses/FD/fd-mb-1.jpeg"
                 },
                 {
-                    desktop: "/courses/FD/Fashion-scaled (1).webp",
-                    mobile: "/courses/FD/Fashion-scaled (1).webp"
+                    desktop: "/courses/FD/fd-dk-2.jpeg",
+                    mobile: "/courses/FD/fd-mb-2.jpeg"
                 },
-                {
-                    desktop: "/courses/FD/WhatsApp-Image-2024-07-25-at-14.10.56_376d1d93.webp",
-                    mobile: "/courses/FD/WhatsApp-Image-2024-07-25-at-14.10.56_376d1d93.webp"
-                }
+
             ],
             facultyDepartment: "fashion",
             recruiters: RECRUITERS
@@ -612,6 +643,31 @@ export const COURSES_DATA = {
                 'Course Details': "Gain experience in our culinary arts kitchen, front office lab, and housekeeping management. The program also covers food & beverage service and hospitality marketing.",
                 'Why PCTE?': "PCTE Group of Institutes is known for its hospitality excellence, providing industry-standard commercial kitchens and training restaurants for practical learning."
             },
+
+            whyPCTEImages: [
+                {
+                    desktop: "/courses/HM/pc-1.jpeg",
+                    mobile: "/courses/HM/mb-1.jpeg"
+                },
+                {
+                    desktop: "/courses/HM/pc-2.jpeg",
+                    mobile: "/courses/HM/mb-2.jpeg"
+                },
+                {
+                    desktop: "/courses/HM/pc-3.jpeg",
+                    mobile: "/courses/HM/mb-3.jpeg"
+                },
+                {
+                    desktop: "/courses/HM/pc-4.jpeg",
+                    mobile: "/courses/HM/mb-4.jpeg"
+                },
+                {
+                    desktop: "/courses/HM/pc-5.jpeg",
+                    mobile: "/courses/HM/mb-5.jpeg"
+                }
+
+
+            ],
             facultyDepartment: "bhmct",
             recruiters: RECRUITERS
         },

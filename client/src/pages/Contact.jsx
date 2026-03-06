@@ -1,21 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Phone, Mail, MapPin, Send, MessageSquare, Clock, Globe } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageSquare, Clock, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log('Form submitted:', formData);
-    // Add success toast or notification logic here
-  };
 
   const contactMethods = [
     {
@@ -173,63 +161,20 @@ const Contact = () => {
           <div className="lg:col-span-2">
             <motion.div
               variants={itemVariants}
-              className="bg-white rounded-2xl shadow-xl p-8 md:p-12 border border-gray-100"
+              className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100"
             >
-              <div className="mb-10">
+              <div className="p-8 md:p-12 pb-4">
                 <h3 className="text-3xl font-bold text-secondary mb-2">Send us a Message</h3>
                 <p className="text-gray-500">We usually respond within 24 hours.</p>
               </div>
-
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-sm font-bold text-secondary uppercase tracking-wider">Your Name</label>
-                    <input
-                      type="text"
-                      placeholder="John Doe"
-                      className="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all font-medium"
-                      required
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-bold text-secondary uppercase tracking-wider">Email Address</label>
-                    <input
-                      type="email"
-                      placeholder="john@example.com"
-                      className="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all font-medium"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-secondary uppercase tracking-wider">Subject</label>
-                  <input
-                    type="text"
-                    placeholder="Admission Inquiry"
-                    className="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all font-medium"
-                    required
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-secondary uppercase tracking-wider">Message</label>
-                  <textarea
-                    rows="5"
-                    placeholder="How can we help you?"
-                    className="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all font-medium resize-none"
-                    required
-                  ></textarea>
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full md:w-auto px-10 py-4 bg-secondary text-white font-bold rounded-xl flex items-center justify-center gap-3 hover:bg-black transition-all shadow-md active:scale-95 group"
-                >
-                  Send Message
-                  <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                </button>
-              </form>
+              <iframe
+                src="https://crm.pcte.edu.in/form/C1776F3B-F400-4F6B-9D84-D2FB4D9A3BC8"
+                width="100%"
+                height="600"
+                frameBorder="0"
+                style={{ border: 'none', borderRadius: '8px' }}
+                title="Admission Enquiry Form 2026"
+              />
             </motion.div>
           </div>
         </motion.div>

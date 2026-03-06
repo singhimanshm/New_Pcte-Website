@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown } from 'lucide-react';
 
 const EBrochure = () => {
     // Scroll to top on mount
@@ -8,59 +7,9 @@ const EBrochure = () => {
         window.scrollTo(0, 0);
     }, []);
 
-    const [formData, setFormData] = useState({
-        name: '',
-        phone: '',
-        email: '',
-        program: ''
-    });
-
-    const [errors, setErrors] = useState({});
-
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
-        // Clear error when user starts typing
-        if (errors[name]) {
-            setErrors(prev => ({ ...prev, [name]: '' }));
-        }
-    };
-
-    const validate = () => {
-        let newErrors = {};
-        if (!formData.name) newErrors.name = 'Name is required.';
-        if (!formData.phone) newErrors.phone = 'Phone number is required.';
-        if (!formData.email) newErrors.email = 'Email address is required.';
-        return newErrors;
-    };
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        const validationErrors = validate();
-        if (Object.keys(validationErrors).length > 0) {
-            setErrors(validationErrors);
-            return;
-        }
-        // Handle download logic here
-        console.log('Form Submitted:', formData);
-        alert('Thank you! Your brochure download will start shortly.');
-    };
-
-    const programs = [
-        "Engineering",
-        "Management (BBA/MBA)",
-        "Computer Applications (BCA/MCA)",
-        "Commerce",
-        "Pharmacy",
-        "Hotel Management",
-        "Fashion Design",
-        "Journalism & Mass Comm",
-        "Medical Lab Sciences"
-    ];
-
     return (
         <div className="bg-white min-h-screen font-sans">
-            {/* Dark Hero Section (Matches Image 0) */}
+            {/* Dark Hero Section */}
             <section className="bg-[#1a1c23] py-8 md:py-20 text-center">
                 <div className="container mx-auto px-4">
                     <h6 className="text-white text-2xl md:text-2xl font-bold tracking-tight">
@@ -84,99 +33,15 @@ const EBrochure = () => {
                 <div className="bg-white rounded-sm">
                     <h2 className="text-2xl font-bold text-gray-800 mb-8 border-b pb-4">Download Prospectus</h2>
 
-                    <form onSubmit={handleSubmit} className="space-y-6">
-                        {/* Name Field */}
-                        <div className="space-y-2">
-                            <label className="block text-sm font-bold text-gray-700">
-                                Name <span className="text-red-600">*</span>
-                            </label>
-                            <input
-                                type="text"
-                                name="name"
-                                value={formData.name}
-                                onChange={handleChange}
-                                placeholder="E.g. Ram Singh"
-                                className={`w-full px-4 py-3 border ${errors.name ? 'border-red-300' : 'border-gray-200'} rounded-sm focus:outline-none focus:border-primary transition-colors`}
-                            />
-                            {errors.name && (
-                                <p className="text-red-600 bg-red-50 px-3 py-1 text-xs mt-1 border border-red-100">
-                                    {errors.name}
-                                </p>
-                            )}
-                        </div>
-
-                        {/* Phone Field */}
-                        <div className="space-y-2">
-                            <label className="block text-sm font-bold text-gray-700">
-                                Phone <span className="text-red-600">*</span>
-                            </label>
-                            <div className="relative flex">
-                                <div className="flex items-center px-3 border border-r-0 border-gray-200 bg-gray-50 rounded-l-sm">
-                                    <span className="mr-1">🇺🇸</span>
-                                    <span className="text-sm">+1</span>
-                                    <ChevronDown size={14} className="ml-1 text-gray-400" />
-                                </div>
-                                <input
-                                    type="tel"
-                                    name="phone"
-                                    value={formData.phone}
-                                    onChange={handleChange}
-                                    placeholder="E.g. +91 0000 000 00 0"
-                                    className={`w-full px-4 py-3 border ${errors.phone ? 'border-red-300' : 'border-gray-200'} rounded-r-sm focus:outline-none focus:border-primary transition-colors`}
-                                />
-                            </div>
-                            {errors.phone && <p className="text-red-600 text-xs mt-1">{errors.phone}</p>}
-                        </div>
-
-                        {/* Email Field */}
-                        <div className="space-y-2">
-                            <label className="block text-sm font-bold text-gray-700">
-                                Email Address <span className="text-red-600">*</span>
-                            </label>
-                            <input
-                                type="email"
-                                name="email"
-                                value={formData.email}
-                                onChange={handleChange}
-                                placeholder="E.g. ramsingh@gmail.com"
-                                className={`w-full px-4 py-3 border ${errors.email ? 'border-red-300' : 'border-gray-200'} rounded-sm focus:outline-none focus:border-primary transition-colors`}
-                            />
-                            {errors.email && <p className="text-red-600 text-xs mt-1">{errors.email}</p>}
-                        </div>
-
-                        {/* Program Dropdown */}
-                        <div className="space-y-2">
-                            <label className="block text-sm font-bold text-gray-700">
-                                Program of Interest
-                            </label>
-                            <div className="relative">
-                                <select
-                                    name="program"
-                                    value={formData.program}
-                                    onChange={handleChange}
-                                    className="w-full px-4 py-3 border border-gray-200 bg-gray-50 rounded-sm appearance-none focus:outline-none focus:border-primary text-gray-600 cursor-pointer"
-                                >
-                                    <option value="">Enter the program of interest</option>
-                                    {programs.map((p, i) => (
-                                        <option key={i} value={p}>{p}</option>
-                                    ))}
-                                </select>
-                                <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
-                                    <ChevronDown size={18} className="text-gray-400" />
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Submit Button */}
-                        <div className="pt-4">
-                            <button
-                                type="submit"
-                                className="px-8 py-3 bg-[#8B0000] text-white font-bold uppercase tracking-wider rounded-sm hover:bg-red-800 transition-colors shadow-md"
-                            >
-                                Download
-                            </button>
-                        </div>
-                    </form>
+                    {/* CRM Form Widget */}
+                    <iframe
+                        src="https://crm.pcte.edu.in/form/C1776F3B-F400-4F6B-9D84-D2FB4D9A3BC8"
+                        width="100%"
+                        height="600"
+                        frameBorder="0"
+                        style={{ border: 'none', borderRadius: '8px' }}
+                        title="Admission Enquiry Form 2026"
+                    />
                 </div>
             </main>
         </div>

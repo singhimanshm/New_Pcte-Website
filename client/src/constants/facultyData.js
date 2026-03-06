@@ -490,6 +490,6 @@ export const facultyData = {
             bio: "Ms. Tavleen is an Assistant Professor in the Department of Business Administration, focusing on management and leadership development."
         }
     ],
-    "bhmct": [],
+    "bhmct": [  ],
     "bajmc": []
 };
